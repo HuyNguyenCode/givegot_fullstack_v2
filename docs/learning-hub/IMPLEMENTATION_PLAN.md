@@ -1,8 +1,15 @@
 # Learning Hub Implementation Plan
 
+## Current Task 3 execution checkpoint
+
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. Complete T3-C.4 focused verification and outstanding TS03 retest before proceeding through T3-D, T3-E, T3-F and T3-G. TS07 notification verification remains a T3-E candidate subject to environment authorization. T3-C.4 is bounded to upcoming Booking visibility and authorized read-only details; pagination, popup and component reuse await final scope confirmation or inspection, and success feedback needs explicit owner approval.
+
+Downstream compatibility: I2 preserves legacy settlement for linked null-mode Bookings and does not treat generic Space Tasks as financial evidence. I3 preserves null-mode cron eligibility. J1 coordinates with T3-E to avoid duplicate notifications. K1 preserves same-Space rebooking and accounts for T3-C.4 visibility without authorizing A11, a Discover picker or automatic reuse. K2 handles missing primary skill and separates activity from ledger evidence. L1 treats null origin as unknown, distinguishes both origins, does not equate USER_INITIATED with Bring Your Pair, and does not automatically count system Space creation as user activation. Existing release gates remain.
+
+
 ## Task 3 checkpoint (2026-11-24)
 
-The approved v1.1 sequence is T3-A audit, T3-B schema, T3-C confirmation linkage, T3-D setup UI, T3-E notification/dashboard, T3-F existing email and T3-G targeted regression/documentation. T3-A and T3-B are COMPLETE. T3-C is READY / NOT STARTED; no later phase starts automatically. A11/A13 remain audit-only and unapproved. See IMPLEMENTATION_STATE for handoff and evidence. The separate playbook's I2 remains NOT STARTED.
+The approved v1.1 sequence is T3-A audit, T3-B schema, T3-C confirmation linkage, T3-D setup UI, T3-E notification/dashboard, T3-F existing email and T3-G targeted regression/documentation. T3-A and T3-B are COMPLETE. At the T3-B checkpoint T3-C was READY / NOT STARTED; no later phase starts automatically. A11/A13 remain audit-only and unapproved. See IMPLEMENTATION_STATE for handoff and evidence. The separate playbook's I2 remains NOT STARTED.
 
 
 ## Current G5 reconciliation (2026-11-22)
@@ -54,7 +61,7 @@ The registry and historical task evidence below retain their original sequence.
 - Prefer additive changes. Stop for owner review before changing GivePoint policy, privacy, or an irreversible migration.
 - Do not combine two high-risk areas such as authorization and settlement, migration and UI, or storage and AI.
 - Stage explicit paths only; never clean, reset, or absorb unrelated user changes.
-- Use the current Task 3 checkpoint: T3-B COMPLETE, T3-C READY / NOT STARTED. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
+- Use the current Task 3 checkpoint: T3-B COMPLETE, T3-C core technically verified, and T3-C.4 pending final scope confirmation. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
 
 ## Task registry
 
@@ -105,7 +112,7 @@ Every P0 requirement has an implementation owner and named test placeholders. De
 | --- | --- | --- |
 | LH 001 | C1 | LH001-U, LH001-I, LH001-S |
 | LH 002 | C1, C2 | LH002-U, LH002-I, LH002-C |
-| LH 010 | B1, B2, D1; T3-B complete; T3-C and T3-D NOT STARTED | LH010-U, LH010-I, LH010-L; T3-B: 71 focused tests and 45 distinct PostgreSQL cases, see TEST_MATRIX; T3-C automatic linkage and T3-D setup remain pending |
+| LH 010 | B1, B2, D1; T3-B complete; T3-C technically verified; T3-D NOT STARTED | LH010-U, LH010-I, LH010-L; T3-B: 71 focused tests and 45 distinct PostgreSQL cases, see TEST_MATRIX; T3-C automatic linkage technically verified; T3-D setup pending |
 | LH 011 | B1, B2, D1 | LH011-U, LH011-I, LH011-L |
 | LH 012 | B2, D1 | LH012-U, LH012-I, LH012-C |
 | LH 020 | E1, I1 | LH020-U, LH020-I, LH020-R |

@@ -1,8 +1,13 @@
 # Learning Hub Context Packet
 
-## Current Task 3 checkpoint (2026-11-24)
+## Current Task 3 checkpoint
 
-T3-B is COMPLETE; migration 009 was verified on disposable TEST. T3-C is READY / NOT STARTED and I2/I3 remain NOT STARTED. Earlier Task 3 and slice-next statements below are historical. Space skill is nullable; existing B2 and Bring Your Pair creation paths still require skill. Origin is server-owned and nullable; historical unknown origin stays NULL. Ordinary linked Bookings retain null learningMode and legacy completion/GP behavior. See IMPLEMENTATION_STATE for evidence, seven reviewed findings and deployment prerequisites.
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. T3-C.3 owner manual results are 10 PASS and 2 BLOCKED. TS03 awaits T3-C.4 and retest; TS07 notification duplication awaits authorized verification. Typecheck repair passed; B07 remains manual PASS with its automation diagnostic deferred. Space linkage alone does not enroll mode-aware fulfillment. See IMPLEMENTATION_STATE.
+
+
+## Historical T3-B checkpoint (2026-11-24)
+
+T3-B is COMPLETE; migration 009 was verified on disposable TEST. At the T3-B checkpoint T3-C was READY / NOT STARTED and I2/I3 remain NOT STARTED. Earlier Task 3 and slice-next statements below are historical. Space skill is nullable; existing B2 and Bring Your Pair creation paths still require skill. Origin is server-owned and nullable; historical unknown origin stays NULL. Ordinary linked Bookings retain null learningMode and legacy completion/GP behavior. See IMPLEMENTATION_STATE for evidence, seven reviewed findings and deployment prerequisites.
 
 
 ## Current G2 acceptance (2026-11-23)
@@ -117,7 +122,7 @@ LH 040 is complete. The task service/API uses session identity, active-pair auth
 
 ## Historical implementation overview (through 2026-10-14)
 
-Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMENTATION_STATE, TEST_MATRIX, and the dated sections above. They preserve their original tests, limits, and then-pending task status; the T3-B checkpoint above controls today's status.
+Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMENTATION_STATE, TEST_MATRIX, and the dated sections above. They preserve their original tests, limits, and then-pending task status; the latest Task 3 checkpoint at the top of this document controls today's status.
 
 ## Owner-owned dirty state before Task 00
 
@@ -133,7 +138,7 @@ Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMEN
 - Booking remains the session, schedule, attendance, cancellation, dispute, review, escrow, and GivePoint transaction.
 - `primarySkill` is mutable with audit/notification; history retains prior provenance.
 - Subtopics are flexible free-form topics with optional canonical Skill mapping.
-- No hard pair-plus-skill unique constraint. Existing explicit user-initiated B2 reuse remains available where applicable. Under future T3-C, each successfully confirmed ordinary unlinked Booking, including approved manual Booking paths, creates exactly one new pair Space without automatic same-pair reuse; Space-originated rebooking keeps its link without another Space. No picker or historical backfill.
+- No hard pair-plus-skill unique constraint. Existing explicit user-initiated B2 reuse remains available where applicable. Under implemented T3-C confirmation behavior, each successfully confirmed ordinary unlinked Booking, including approved manual Booking paths, creates exactly one new pair Space without automatic same-pair reuse; Space-originated rebooking keeps its link without another Space. No picker or historical backfill.
 - Exactly two active members in MVP; roles live on Booking/Task, not permanent membership.
 - P0 modes are LIVE, EXERCISE_REVIEW, and HYBRID, each with distinct evidence and completion rules.
 - For EXERCISE_REVIEW only, `Booking.startTime`/`endTime` are unchanged legacy compatibility fields, not synchronous availability/attendance or async workflow timing. `LearningTask.dueAt` is independent; `Submission.submittedAt`, `SubmissionReview.reviewedAt`, `Booking.deliveredAt`, and fulfillment lifecycle state are authoritative. The separate question of whether EXERCISE_REVIEW should stop consuming an AvailableSlot is deferred; G1/G2/G3 do not change it, and I1/I2/I3 own endTime-independent settlement enforcement.
@@ -185,7 +190,7 @@ Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMEN
 
 ## Next task
 
-T3-C is the next Task 3 phase: READY / NOT STARTED. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The T3-B checkpoint above controls; dated evidence remains in its owning historical checkpoint.
+T3-C.4 is the next development task after final scope confirmation and remains PENDING / NOT IMPLEMENTED. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The current Task 3 checkpoint above controls; dated evidence remains in its owning historical checkpoint.
 
 ## Completion contract
 

@@ -1,8 +1,13 @@
 # Learning Hub Regression Checklist
 
+## Current T3-C verification
+
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. Focused non-database tests passed 47/47 and disposable PostgreSQL cases R01–R09 passed. Owner manual TS06 passed; TS03 and TS07 remain blocked. See TEST_MATRIX for evidence and limits. Full application regression and production build were not run for T3-C.
+
+
 ## T3-B checkpoint (2026-11-24)
 
-Focused implementation verification and the 45-case disposable PostgreSQL rehearsal are complete at the separate evidence levels in TEST_MATRIX and IMPLEMENTATION_STATE. B07 is Founder/PO manual PASS; its automated diagnostic remains deferred. The 71 focused tests do not establish full application regression; production build and full regression were NOT RUN for T3-B. Booking/GP, Calendar/Meet, cron, fulfillment, Task and artifact business logic was not changed. T3-C remains NOT STARTED. Earlier checkpoints below are historical.
+Focused implementation verification and the 45-case disposable PostgreSQL rehearsal are complete at the separate evidence levels in TEST_MATRIX and IMPLEMENTATION_STATE. B07 is Founder/PO manual PASS; its automated diagnostic remains deferred. The 71 focused tests do not establish full application regression; production build and full regression were NOT RUN for T3-B. Booking/GP, Calendar/Meet, cron, fulfillment, Task and artifact business logic was not changed. At the T3-B checkpoint T3-C remained NOT STARTED. Earlier checkpoints below are historical.
 
 
 ## Current G2 stale Task submission guard acceptance (2026-11-23)

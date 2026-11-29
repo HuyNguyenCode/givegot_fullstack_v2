@@ -195,12 +195,61 @@ test('createBooking rejects linked LIVE and HYBRID before every business side ef
   }
 })
 
+test('both ordinary Booking creation paths keep PENDING state without creating a Space', () => {
+  const bookingSource = readFileSync('src/actions/booking.ts', 'utf8')
+  for (const [start, end] of [
+    ['export async function bookAvailableSlot', 'export const bookSlot = bookAvailableSlot'],
+    ['export async function createBooking', 'export async function acceptBooking'],
+  ]) {
+    const flow = bookingSource.slice(bookingSource.indexOf(start), bookingSource.indexOf(end))
+    assert.match(flow, /const learningBooking = await prepareLearningBookingSnapshot\(/)
+    assert.match(flow, /status: BookingStatus\.PENDING,[\s\S]*?\.\.\.learningBooking/)
+    assert.doesNotMatch(flow, /learningSpace\.create|createSpaceForBookingConfirmation|commitBookingConfirmation/)
+  }
+})
+
+test('acceptBooking gates existing post-confirmation side effects on the committed winner', () => {
+  const source = readFileSync('src/actions/booking.ts', 'utf8')
+  const accept = source.slice(source.indexOf('export async function acceptBooking'), source.indexOf('export async function declineBooking'))
+  const meet = accept.indexOf('meetingUrl = await createGoogleMeetForMentor(')
+  const commit = accept.indexOf('await commitBookingConfirmation(')
+  const effects = accept.indexOf('revalidatePath(')
+  const notify = accept.indexOf('await createNotification(')
+  const email = accept.indexOf('await sendEmail(')
+  assert.ok(meet >= 0 && meet < commit && commit < effects && effects < notify && notify < email)
+  assert.match(accept.slice(0, meet), /mentorId = \(await requireAuthenticatedUser\(\)\)\.id/)
+  assert.match(accept.slice(0, meet), /booking\.mentorId !== mentorId/)
+  assert.match(accept.slice(0, meet), /booking\.status !== BookingStatus\.PENDING/)
+  assert.match(accept.slice(0, meet), /booking\.startTime <= new Date\(\)/)
+  assert.match(accept.slice(commit, effects), /if \(!confirmation\) \{\s*return \{ success: false/)
+  assert.match(accept.slice(notify, email), /createNotification\(\s*booking\.menteeId,/)
+  assert.match(accept.slice(email), /to: mentee\.email/)
+  assert.match(accept.slice(email), /catch \(error\) \{[\s\S]*return \{ success: false/)
+
+  const provider = readFileSync('src/lib/gcal.ts', 'utf8')
+  assert.match(provider, /catch \(error\) \{[\s\S]*return null/)
+})
+
+test('sequential decline and cancellation retain their Space-independent status transition', () => {
+  const source = readFileSync('src/actions/booking.ts', 'utf8')
+  for (const [start, end] of [
+    ['export async function declineBooking', 'export async function completeSessionWithReview'],
+    ['export async function cancelBooking', 'function buildPointsChange'],
+  ]) {
+    const flow = source.slice(source.indexOf(start), source.indexOf(end))
+    assert.match(flow, /data: \{ status: BookingStatus\.CANCELLED, slotId: null \}/)
+    assert.match(flow, /mirrorTerminalFulfillment\(tx, bookingId, 'CANCELLED',/)
+    assert.doesNotMatch(flow, /learningSpace|createSpaceForBookingConfirmation|commitBookingConfirmation/i)
+  }
+})
+
 test('Calendar/Meet, cancellation, dispute, fixed one-GP escrow, and cron remain intact', () => {
   const bookingSource = readFileSync('src/actions/booking.ts', 'utf8')
+  const confirmationSource = readFileSync('src/lib/learning-booking-confirmation.ts', 'utf8')
   const cronSource = readFileSync('src/app/api/cron/auto-complete/route.ts', 'utf8')
 
   assert.match(bookingSource, /createGoogleMeetForMentor\(/)
-  assert.match(bookingSource, /status: BookingStatus\.CONFIRMED, meetingUrl/)
+  assert.match(confirmationSource, /status: BookingStatus\.CONFIRMED, meetingUrl/)
   assert.match(bookingSource, /status: BookingStatus\.CANCELLED/)
   assert.match(bookingSource, /status: 'DISPUTED'/)
 

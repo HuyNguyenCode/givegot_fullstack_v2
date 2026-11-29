@@ -1,8 +1,13 @@
 # Learning Hub Risk Register
 
+## Current T3-C checkpoint
+
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. BUG-01 remains P2 OPEN / DEFERRED, including confirmation-versus-decline; confirmation-versus-cancellation races remain deferred. Local duplicate confirmation passed a focused PostgreSQL contention case. Calendar/Meet still occurs before the database claim, so a failed or losing confirmation may leave an external event; T3-C adds database write failure points after that call. Provider compensation remains deferred. TS03 and TS07 remain blocked as described in TEST_MATRIX. The full-project typecheck failure was repaired and verified; B07 automation remains deferred. Existing R-004, R-010 and R-017 gates and ratings remain.
+
+
 ## T3-B migration 009 checkpoint (2026-11-24)
 
-Migration 009 is verified on disposable TEST only. Application STAGING/PRODUCTION parity and rollout are unverified; apply 009 before deploying dependent code, including deployment triggered by Git push. Rollback refuses null-skill or classified-origin rows under an exclusive lock; preserve data and prefer a compatible fix or roll-forward after such writes. Founder/PO manual B07 establishes invite skill NOT NULL; its automation diagnostic remains deferred and is non-blocking for T3-C. R-004, R-010 and R-017 retain their gates. See IMPLEMENTATION_STATE. T3-C NOT STARTED.
+Migration 009 is verified on disposable TEST only. Application STAGING/PRODUCTION parity and rollout are unverified; apply 009 before deploying dependent code, including deployment triggered by Git push. Rollback refuses null-skill or classified-origin rows under an exclusive lock; preserve data and prefer a compatible fix or roll-forward after such writes. Founder/PO manual B07 establishes invite skill NOT NULL; its automation diagnostic remains deferred and is non-blocking for T3-C. R-004, R-010 and R-017 retain their gates. See IMPLEMENTATION_STATE. At the T3-B checkpoint T3-C was NOT STARTED.
 
 
 ## Rating
@@ -34,7 +39,7 @@ Severity and likelihood are qualitative. `Open baseline` means verified before a
 
 ## Immediate gates
 
-- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE and T3-C READY / NOT STARTED. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
+- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE, T3-C core is technically verified, and T3-C.4 is pending final scope confirmation. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
 
 - R-001 through R-003 are closed. LearningSpace realtime is private and authorized through B2 active-membership lookup.
 - B1 supplied executable evidence for R-008, R-009, R-014, and the migration portion of R-016. Shared deployment still follows the rollback note and never uses `db push`.

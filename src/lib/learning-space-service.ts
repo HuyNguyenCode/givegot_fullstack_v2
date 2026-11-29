@@ -50,6 +50,57 @@ export type LearningSpaceTransaction = {
 export type LearningSpaceRepository = LearningSpaceMembershipLookup<MemberRecord> & { transaction<T>(fn: (tx: LearningSpaceTransaction) => Promise<T>): Promise<T> }
 type Dependencies = { repository: LearningSpaceRepository; requireAuthenticatedUser(): Promise<AuthenticatedUser>; requireLearningSpaceMember(spaceId: string, user?: AuthenticatedUser): Promise<{ user: AuthenticatedUser }>; findAccount(userId: string): Promise<{ isSuspended: boolean; trustScore: number } | null>; now?(): Date }
 
+async function persistSpaceForBooking(
+  transaction: Pick<LearningSpaceTransaction, 'createSpace' | 'createMember' | 'attachBooking' | 'activity'>,
+  booking: Pick<BookingRecord, 'id' | 'mentorId' | 'menteeId'>,
+  data: Prisma.LearningSpaceUncheckedCreateInput,
+) {
+  const space = await transaction.createSpace(data)
+  await transaction.createMember(space.id, booking.mentorId)
+  await transaction.createMember(space.id, booking.menteeId)
+  await transaction.attachBooking(booking.id, space.id)
+
+  await transaction.activity({
+    learningSpaceId: space.id,
+    bookingId: booking.id,
+    actorId: data.createdById,
+    eventType: 'LEARNING_SPACE_CREATED',
+    entityType: 'LearningSpace',
+    entityId: space.id,
+    eventKey: `learning-space:${space.id}:created`,
+    metadata: {},
+  })
+  await transaction.activity({
+    learningSpaceId: space.id,
+    bookingId: booking.id,
+    actorId: data.createdById,
+    eventType: 'LEARNING_BOOKING_LINKED',
+    entityType: 'Booking',
+    entityId: booking.id,
+    eventKey: `learning-booking:${booking.id}:linked:${space.id}`,
+    metadata: {},
+  })
+  return space
+}
+
+// Called only after the confirmation has claimed the Booking in this transaction.
+export function createSpaceForBookingConfirmation(
+  client: Prisma.TransactionClient,
+  booking: Pick<BookingRecord, 'id' | 'mentorId' | 'menteeId'>,
+) {
+  if (booking.mentorId === booking.menteeId) {
+    throw new LearningSpaceValidationError('A learning space needs two different members')
+  }
+  return persistSpaceForBooking(tx(client), booking, {
+    title: 'Không gian học',
+    primarySkillId: null,
+    objective: null,
+    definitionOfDone: null,
+    createdById: booking.mentorId,
+    creationOrigin: 'BOOKING_CONFIRMATION',
+  })
+}
+
 export function createLearningSpaceService(deps: Dependencies) {
   const now = deps.now ?? (() => new Date())
   const member = (spaceId: string) => deps.requireLearningSpaceMember(text(spaceId, 'spaceId', 191))
@@ -78,7 +129,7 @@ export function createLearningSpaceService(deps: Dependencies) {
       if (booking.status !== 'CONFIRMED') throw new LearningSpaceConflictError('Only confirmed bookings can create a learning space')
       if (booking.learningSpaceId) throw new LearningSpaceConflictError('Booking is already associated with a learning space')
       if (!await tx.skillExists(data.primarySkillId)) throw new LearningSpaceValidationError('primarySkillId must reference an existing skill')
-      const space = await tx.createSpace(data); await tx.createMember(space.id, booking.mentorId); await tx.createMember(space.id, booking.menteeId); await tx.attachBooking(bookingId, space.id); await tx.activity({ learningSpaceId: space.id, bookingId, actorId: actor.id, eventType: 'LEARNING_SPACE_CREATED', entityType: 'LearningSpace', entityId: space.id, eventKey: `learning-space:${space.id}:created`, metadata: {} }); await tx.activity({ learningSpaceId: space.id, bookingId, actorId: actor.id, eventType: 'LEARNING_BOOKING_LINKED', entityType: 'Booking', entityId: bookingId, eventKey: `learning-booking:${bookingId}:linked:${space.id}`, metadata: {} }); return space
+      return persistSpaceForBooking(tx, booking, data)
     })
   }
   async function read(spaceId: string) { await member(spaceId); return deps.repository.transaction(async tx => { const space = await tx.space(spaceId); if (!space) throw new AuthorizationError(404, 'Learning space not found'); return { space, topics: await tx.topics(spaceId) } }) }

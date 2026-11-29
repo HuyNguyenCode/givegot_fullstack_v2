@@ -81,7 +81,7 @@ function setup() {
       env: { ...process.env, DATABASE_URL: placeholder, DIRECT_URL: placeholder, PRISMA_GENERATE_SKIP_AUTOINSTALL: '1' },
       encoding: 'utf8', timeout: 60_000,
     })
-    assert.ok(gen.status === 0, `Linux Prisma generation failed (exit ${gen.status ?? gen.error?.code ?? 'unknown'})`)
+    assert.ok(gen.status === 0, `Linux Prisma generation failed (exit ${gen.status ?? (gen.error as NodeJS.ErrnoException | undefined)?.code ?? 'unknown'})`)
   }
   assert.ok(existsSync(engine) && normalized(clientSchema) === normalized(schema), 'Linux client/engine parity failed')
   complete('LOCAL_READY', { project, targetSeparation: true, sourceParity: true, node: process.versions.node, prisma: '5.22.0', regenerated, fixtureMarker: t3Marker })
@@ -96,7 +96,7 @@ function execute(target: string, file: string, guard?: string) {
     env: { ...process.env, DATABASE_URL: target, DIRECT_URL: target, NO_COLOR: '1' },
   })
   const diagnostic = `${result.stderr}\n${result.stdout}`
-  const code = /\bP\d{4}\b/.exec(diagnostic)?.[0] ?? result.error?.code ?? 'unclassified'
+  const code = /\bP\d{4}\b/.exec(diagnostic)?.[0] ?? (result.error as NodeJS.ErrnoException | undefined)?.code ?? 'unclassified'
   if (guard) {
     assert.ok(result.status === 1 && diagnostic.includes(`LearningSpace rollback refused: ${guard}`), `Expected rollback guard absent (exit ${result.status}, ${code})`)
   } else {
@@ -189,8 +189,8 @@ async function resumeBaseline(db: PrismaClient, applied: Catalog): Promise<Catal
     (SELECT count(*) FROM "Skill" WHERE name = ${previousMarker} OR slug = ${previousMarker}) AS skills,
     (SELECT count(*) FROM "User" WHERE email IN (${previousMarker + '-mentor@example.invalid'}, ${previousMarker + '-learner@example.invalid'})) AS users,
     (SELECT count(*) FROM "LearningInvite" WHERE id = 'manual-b07-test') AS "manualInvite"`
-  assert.deepEqual(residue, { spaces: 0n, skills: 0n, users: 0n, manualInvite: 0n }, 'Prior rehearsal or manual B07 fixtures still exist')
-  assert.deepEqual(await guards(db), { null_skill: 0n, recorded_origin: 0n }, 'Existing Space data prevents isolating the rollback guards')
+  assert.deepEqual(residue, { spaces: BigInt(0), skills: BigInt(0), users: BigInt(0), manualInvite: BigInt(0) }, 'Prior rehearsal or manual B07 fixtures still exist')
+  assert.deepEqual(await guards(db), { null_skill: BigInt(0), recorded_origin: BigInt(0) }, 'Existing Space data prevents isolating the rollback guards')
   return pre009
 }
 
@@ -223,7 +223,7 @@ async function createFixtures(db: PrismaClient) {
 
 async function checkOriginsUnknown(db: PrismaClient) {
   const [row] = await db.$queryRaw<Array<{ count: bigint }>>`SELECT count(*) FROM "LearningSpace" WHERE "creationOrigin" IS NOT NULL`
-  assert.equal(row.count, 0n, 'Pre-existing Spaces have recorded origins')
+  assert.equal(row.count, BigInt(0), 'Pre-existing Spaces have recorded origins')
 }
 
 async function expectRejection(run: () => Promise<unknown>, sqlstate: string, messagePart: string) {
@@ -280,11 +280,11 @@ async function guards(db: PrismaClient) {
 
 async function refusal(db: PrismaClient, target: string, after: Catalog, legacyDigest: Awaited<ReturnType<typeof dataDigest>>, kind: 'skill' | 'origin') {
   const id = kind === 'skill' ? noSkillGuard : originGuard
-  assert.deepEqual(await guards(db), { null_skill: 0n, recorded_origin: 0n }, 'Unrelated Space rows prevent independently testing rollback guards')
+  assert.deepEqual(await guards(db), { null_skill: BigInt(0), recorded_origin: BigInt(0) }, 'Unrelated Space rows prevent independently testing rollback guards')
   const expected = kind === 'skill' ? { primarySkillId: null, creationOrigin: null } : { primarySkillId: skill, creationOrigin: 'USER_INITIATED' }
   await db.$executeRaw`INSERT INTO "LearningSpace" (id,title,"createdById","primarySkillId","creationOrigin")
     VALUES (${id},${t3Marker},${mentor},${expected.primarySkillId},${expected.creationOrigin}::"LearningSpaceCreationOrigin")`
-  const expectedCounts = kind === 'skill' ? { null_skill: 1n, recorded_origin: 0n } : { null_skill: 0n, recorded_origin: 1n }
+  const expectedCounts = kind === 'skill' ? { null_skill: BigInt(1), recorded_origin: BigInt(0) } : { null_skill: BigInt(0), recorded_origin: BigInt(1) }
   assert.deepEqual(await guards(db), expectedCounts, 'Rollback guard case is not isolated')
   const before = await dataDigest(db)
   execute(target, rollback, kind === 'skill' ? 'spaces without a primary skill exist' : 'spaces with recorded origin exist')
@@ -393,7 +393,7 @@ async function main() {
     complete('C02_PASS', { guard: 'spaces with recorded origin exist' })
 
     phase = 'D safe rollback'
-    assert.deepEqual(await guards(db), { null_skill: 0n, recorded_origin: 0n }, 'Unrelated Space rows prevent safe rollback')
+    assert.deepEqual(await guards(db), { null_skill: BigInt(0), recorded_origin: BigInt(0) }, 'Unrelated Space rows prevent safe rollback')
     execute(target, rollback)
     assert.deepEqual(await catalog(db), before, 'Safe rollback did not restore baseline catalog')
     assert.deepEqual(await dataDigest(db), baselineData, 'Safe rollback changed legacy data')

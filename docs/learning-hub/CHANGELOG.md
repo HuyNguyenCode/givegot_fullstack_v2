@@ -1,8 +1,13 @@
 # Learning Hub Changelog
 
+## 2026-11-28 — Pre-T3-C.4 checkpoint
+
+T3-C.1 implementation and 47 focused tests passed; T3-C.2 production operation passed nine disposable PostgreSQL cases with cleanup. Owner manual T3-C.3 reports 10 PASS and two BLOCKED. The separate typecheck repair passed and B07 automation remains deferred. T3-C.4 is pending final scope confirmation, with TS03 retest following. See IMPLEMENTATION_STATE and TEST_MATRIX.
+
+
 ## 2026-11-24 — Task 3 T3-B closure
 
-T3-B optional Space skill and server-owned creation origin are complete. Migration 009 passed disposable TEST forward, independent guarded refusals, safe rollback and reapplication; 44 cases were automated across runs and B07 was Founder/PO manual PASS, with its automation diagnostic deferred. Focused implementation checks passed 71 tests; production build and full regression were not run. Seven subsequent diff findings were reviewed with no confirmed regression. TEST remains on 009 as last verified; application staging/production were not verified or migrated. T3-C READY / NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-B optional Space skill and server-owned creation origin are complete. Migration 009 passed disposable TEST forward, independent guarded refusals, safe rollback and reapplication; 44 cases were automated across runs and B07 was Founder/PO manual PASS, with its automation diagnostic deferred. Focused implementation checks passed 71 tests; production build and full regression were not run. Seven subsequent diff findings were reviewed with no confirmed regression. TEST remains on 009 as last verified; application staging/production were not verified or migrated. At the T3-B checkpoint T3-C was READY / NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## 2026-11-23 — G2 stale Task submission guard acceptance and documentation reconciliation

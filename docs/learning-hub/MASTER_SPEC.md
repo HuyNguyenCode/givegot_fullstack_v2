@@ -1,8 +1,13 @@
 # GiveGot Learning Hub Master Specification
 
+## Current Task 3 contract
+
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. Eligible newly confirmed ordinary unlinked null-mode Bookings create fresh pair Spaces; existing Space-originated Bookings retain their link. Nullable skill, server-owned origin and legacy null-mode completion/GP remain as specified in IMPLEMENTATION_STATE. Space-only Tasks do not automatically provide settlement evidence. Space members have no permanent Mentor/Mentee roles; Booking and Task roles remain operation-specific.
+
+
 ## Task 3 T3-B amendment (2026-11-24)
 
-Task 3 v1.1 supersedes older language requiring every Space to have a primary skill and suggesting reuse for ordinary Booking confirmation. A Space may have no skill; existing B2 user-initiated and Bring Your Pair creation paths still require one. T3-C is NOT STARTED. Its approved writer creates a new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths; Space-originated rebooking retains its link. No picker or historical backfill. An ordinary linked Booking retains null learningMode and legacy completion/GP behavior; linkage and Space activity do not establish fulfillment or settlement evidence. See IMPLEMENTATION_STATE for provenance, rollout and verification.
+Task 3 v1.1 supersedes older language requiring every Space to have a primary skill and suggesting reuse for ordinary Booking confirmation. A Space may have no skill; existing B2 user-initiated and Bring Your Pair creation paths still require one. At the T3-B checkpoint T3-C was NOT STARTED. Its approved writer creates a new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths; Space-originated rebooking retains its link. No picker or historical backfill. An ordinary linked Booking retains null learningMode and legacy completion/GP behavior; linkage and Space activity do not establish fulfillment or settlement evidence. See IMPLEMENTATION_STATE for provenance, rollout and verification.
 
 
 ## Purpose and authority
@@ -26,7 +31,7 @@ Booking remains the scheduling, attendance, cancellation, dispute, review, escro
 - LearningSpace persists across Bookings.
 - `primarySkill` is mutable with audit and notification. Changing it never rewrites historical Booking/topic provenance.
 - Subtopics are flexible: free-form labels, optional canonical Skill mapping, and ACTIVE/ARCHIVED state.
-- Do not add a hard pair-plus-skill unique constraint. Preserve existing explicit user-initiated B2 reuse where applicable. Future T3-C creates exactly one new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths, without automatic same-pair reuse. Space-originated rebooking retains its link without another Space; no picker or historical backfill.
+- Do not add a hard pair-plus-skill unique constraint. Preserve existing explicit user-initiated B2 reuse where applicable. T3-C creates exactly one new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths, without automatic same-pair reuse. Space-originated rebooking retains its link without another Space; no picker or historical backfill.
 - MVP has exactly three modes: LIVE, EXERCISE_REVIEW, and HYBRID. Mode changes checklist, artifacts, and completion eligibility; it is not cosmetic metadata.
 - BookingStatus and FulfillmentStatus are separate lifecycles.
 - Submission feedback is private learning feedback and must not alter public Review or Trust Score.
@@ -155,7 +160,7 @@ Track raw counts and rates for invite acceptance, first value within 24 hours, l
 ## MVP acceptance
 
 - An existing pair joins one persistent space through an invite and creates first value without Discover.
-- Each successfully confirmed ordinary unlinked Booking creates exactly one new pair Space, including approved manual Booking paths. Space-originated rebooking retains its existing Space and creates no additional Space. Existing explicit user-initiated B2 reuse remains available where applicable; no picker or historical backfill. T3-C remains NOT STARTED.
+- Each successfully confirmed ordinary unlinked Booking creates exactly one new pair Space, including approved manual Booking paths. Space-originated rebooking retains its existing Space and creates no additional Space. Existing explicit user-initiated B2 reuse remains available where applicable; no picker or historical backfill. At the T3-B checkpoint T3-C remained NOT STARTED.
 - Primary skill changes are audited; subtopics and historical snapshots retain provenance.
 - All three MVP modes enforce their own completion evidence.
 - Exercise Review completes task -> Submission -> feedback -> acceptance/settlement without manual database repair.

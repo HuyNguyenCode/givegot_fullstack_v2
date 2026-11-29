@@ -1,6 +1,11 @@
 # Learning Hub Architecture Decisions
 
-Current Task 3 v1.1 amendments are recorded in ADR 002 and IMPLEMENTATION_STATE. For ordinary Booking confirmation, the future T3-C contract creates a new Space; it does not suggest reuse. This narrowly supersedes ADR 004's general reuse suggestion for that journey. ADR 008's historical conditional-backfill allowance does not authorize Task 3 historical Booking or origin backfill. T3-C remains NOT STARTED.
+## Task 3 implementation checkpoint
+
+T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. ADR 002 nullable skill and origin and ADR 004's Task 3 qualification are now implemented for confirmation. ADR 020 continues to distinguish linkage from mode-aware fulfillment. See IMPLEMENTATION_STATE for the transaction and evidence.
+
+
+Current Task 3 v1.1 amendments are recorded in ADR 002 and IMPLEMENTATION_STATE. For ordinary Booking confirmation, the T3-C contract creates a new Space; it does not suggest reuse. This narrowly supersedes ADR 004's general reuse suggestion for that journey. ADR 008's historical conditional-backfill allowance does not authorize Task 3 historical Booking or origin backfill. At the T3-B checkpoint T3-C remained NOT STARTED.
 
 
 ## Decision policy
@@ -19,7 +24,7 @@ LearningSpace is a long-lived private relationship container for a pair. Booking
 
 Original decision: a space has one `primarySkillId` for naming, discovery, contribution grouping, and analytics. It can change under the approved pair policy, with audit, optimistic concurrency, and notification. Historical Bookings and topics retain their original snapshot or reference.
 
-**T3-B amendment (2026-11-24):** The requirement that every Space already have a skill is superseded. The field and relation are nullable. Existing B2 user-initiated and Bring Your Pair creation still require skill; existing member authorization and version checks apply to assignment, and clearing is not added. creationOrigin is server-owned and nullable: USER_INITIATED for existing user-initiated creation, BOOKING_CONFIRMATION reserved for T3-C, NULL for unknown historical origin without backfill. Public Space and Invite responses omit origin. See IMPLEMENTATION_STATE for migration and rollback evidence.
+**T3-B amendment (2026-11-24):** The requirement that every Space already have a skill is superseded. The field and relation are nullable. Existing B2 user-initiated and Bring Your Pair creation still require skill; existing member authorization and version checks apply to assignment, and clearing is not added. creationOrigin is server-owned and nullable: USER_INITIATED for existing user-initiated creation, BOOKING_CONFIRMATION for automatic Space creation during successful eligible Booking confirmation, and NULL for unknown historical origin without backfill. Public Space and Invite responses omit origin. See IMPLEMENTATION_STATE for migration and rollback evidence.
 
 ## ADR 003 Flexible subtopics
 
@@ -33,7 +38,7 @@ LearningTopic stores a free-form label, normalized label, optional canonical `sk
 
 Original decision: do not add a database unique constraint over member pair and primary skill. The service suggests reuse of a matching active space but permits a new one for a separate goal, project, or phase. Pair ordering and two-member concurrency still require deterministic service logic.
 
-**Task 3 v1.1 qualification:** Existing explicit user-initiated B2 reuse remains available where applicable. Future T3-C creates exactly one new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths, without automatically reusing a same-pair Space. Space-originated rebooking retains its link and creates no additional Space. No picker or historical backfill; T3-C is NOT STARTED.
+**Task 3 v1.1 qualification:** Existing explicit user-initiated B2 reuse remains available where applicable. T3-C creates exactly one new pair Space for each successfully confirmed ordinary unlinked Booking, including approved manual paths, without automatically reusing a same-pair Space. Space-originated rebooking retains its link and creates no additional Space. No picker or historical backfill; at the T3-B checkpoint T3-C was NOT STARTED.
 
 ## ADR 005 Two active members in MVP
 
@@ -57,7 +62,7 @@ BookingStatus retains `PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`, `MISSED`
 
 **Status:** Accepted
 
-Future Learning Hub models are additive. New Booking fields are nullable and old rows remain readable and actionable. Backfill `learningSpaceId` only when participant and skill provenance are unambiguous. Task 00 permits no migration.
+Future Learning Hub models are additive. New Booking fields are nullable and old rows remain readable and actionable. Backfill `learningSpaceId` only when participant and skill provenance are unambiguous. Task 00 permits no migration. The historical conditional-backfill allowance does not authorize Task 3 backfill of historical Booking links or Space creationOrigin. Any future backfill requires a separate approved owner decision.
 
 ## ADR 009 Server-session identity and object authorization
 

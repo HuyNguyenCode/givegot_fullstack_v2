@@ -17,6 +17,7 @@ import NewBookingEmail from '@/emails/NewBookingEmail'
 import { requireAdminUser, requireAuthenticatedUser } from '@/lib/server-authorization'
 import { privateUserChannel } from '@/lib/realtime-channels'
 import { mirrorTerminalFulfillment } from '@/lib/learning-fulfillment-service'
+import { commitBookingConfirmation } from '@/lib/learning-booking-confirmation'
 import {
   LearningBookingAuthorizationError,
   LearningBookingValidationError,
@@ -630,11 +631,10 @@ export async function acceptBooking(bookingId: string, mentorId: string): Promis
       console.log("❌ LỖI RỒI: Một trong 2 người KHÔNG CÓ EMAIL, hệ thống tự động HỦY BỎ việc tạo link!");
     }
 
-    // Persist CONFIRMED status and Meet URL atomically
-    await prisma.booking.update({
-      where: { id: bookingId },
-      data: { status: BookingStatus.CONFIRMED, meetingUrl },
-    })
+    const confirmation = await commitBookingConfirmation(prisma, { bookingId, mentorId, meetingUrl })
+    if (!confirmation) {
+      return { success: false, message: 'Failed to accept booking. Please try again.' }
+    }
 
     revalidatePath('/')
     revalidatePath('/dashboard')
