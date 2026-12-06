@@ -45,6 +45,7 @@ export default function BookSessionPage({ params, searchParams }: { params: Prom
   const [learningMode, setLearningMode] = useState<LearningModeValue>('LIVE')
   const [topicId, setTopicId] = useState('')
   const [objective, setObjective] = useState('')
+  const [definitionOfDone, setDefinitionOfDone] = useState('')
   const [availableSlots, setAvailableSlots] = useState<AvailableSlot[]>([])
   const [selectedSlotId, setSelectedSlotId] = useState('')
   const [slotsLoading, setSlotsLoading] = useState(false)
@@ -78,7 +79,6 @@ export default function BookSessionPage({ params, searchParams }: { params: Prom
         if (cancelled) return
         if (result.success) {
           setLearningContext(result.context)
-          setObjective(result.context.objective ?? '')
         } else {
           setError(result.message)
         }
@@ -146,7 +146,7 @@ export default function BookSessionPage({ params, searchParams }: { params: Prom
         learningMode,
         topicId: topicId || null,
         objective: objective.trim() || null,
-        definitionOfDone: learningContext.definitionOfDone,
+        definitionOfDone: definitionOfDone.trim() || null,
       } : undefined
 
     let result
@@ -172,9 +172,17 @@ export default function BookSessionPage({ params, searchParams }: { params: Prom
     }
 
     if (result.success) {
+      setObjective('')
+      setDefinitionOfDone('')
       await refreshUser()
-      alert(`${result.message}`)
-      router.push('/dashboard')
+      if (learningContext) {
+        alert('Đã gửi yêu cầu đặt buổi học. Buổi học đã được thêm vào không gian học tập này và đang chờ người dạy xác nhận.')
+        router.push(`/learning/${encodeURIComponent(learningContext.id)}`)
+        router.refresh()
+      } else {
+        alert(`${result.message}`)
+        router.push('/dashboard')
+      }
     } else if (result.message === 'ACCOUNT_SUSPENDED') {
       // Anti-Scam Auto-Suspension guard tripped server-side.
       setError('Tài khoản của bạn đã bị hạn chế do Trust Score quá thấp. Vui lòng liên hệ hỗ trợ.')
@@ -297,6 +305,10 @@ export default function BookSessionPage({ params, searchParams }: { params: Prom
                       </label>
                       <textarea id="learning-objective" rows={3} value={objective} onChange={(event) => setObjective(event.target.value)} maxLength={10000} className="w-full resize-none rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-600" />
                       <p className="mt-1 text-xs text-gray-500">Mục tiêu và chủ đề được lưu thành snapshot của booking này.</p>
+                    </div>
+                    <div>
+                      <label htmlFor="learning-definition" className="block text-sm font-medium text-gray-700 mb-2">Tiêu chí hoàn thành (Không bắt buộc)</label>
+                      <textarea id="learning-definition" rows={3} value={definitionOfDone} onChange={(event) => setDefinitionOfDone(event.target.value)} maxLength={10000} placeholder="Làm thế nào để biết buổi học này đã đạt được mục tiêu?" className="w-full resize-none rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-purple-600" />
                     </div>
                     <p className="rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-900">
                       Cả ba hình thức vẫn dùng đúng 1 GivePoint theo chính sách booking hiện tại. Hình thức học chỉ thay đổi bằng chứng hoàn thành.

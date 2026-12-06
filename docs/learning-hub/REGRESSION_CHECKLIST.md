@@ -2,8 +2,12 @@
 
 ## Current T3-C verification
 
-T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. Focused non-database tests passed 47/47 and disposable PostgreSQL cases R01–R09 passed. Owner manual TS06 passed; TS03 and TS07 remain blocked. See TEST_MATRIX for evidence and limits. Full application regression and production build were not run for T3-C.
+T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
+
+### T3-C.4 regression boundary
+
+Preserve open Booking eligibility and count, including the EXERCISE_REVIEW legacy endTime exception, and sort createdAt DESC / ID ASC before five-row pagination. Keep current/next selection independent and the authorized read-only dialog tied to the selected Booking. Preserve null-mode label omission, Vietnam-local scheduled intervals, and the full shared Booking array for Task and Note. Verify independent Booking Objective/DoD, authorized Topic selection and active same-Space Topic validation, draft preservation and success reset, same-Space success navigation, and ordinary Discover/Profile behavior. See TEST_MATRIX for accepted evidence and verification limitations.
 
 ## T3-B checkpoint (2026-11-24)
 

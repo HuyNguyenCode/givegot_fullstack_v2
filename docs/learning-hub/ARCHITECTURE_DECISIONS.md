@@ -2,7 +2,7 @@
 
 ## Task 3 implementation checkpoint
 
-T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. ADR 002 nullable skill and origin and ADR 004's Task 3 qualification are now implemented for confirmation. ADR 020 continues to distinguish linkage from mode-aware fulfillment. See IMPLEMENTATION_STATE for the transaction and evidence.
+T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 Current Task 3 v1.1 amendments are recorded in ADR 002 and IMPLEMENTATION_STATE. For ordinary Booking confirmation, the T3-C contract creates a new Space; it does not suggest reuse. This narrowly supersedes ADR 004's general reuse suggestion for that journey. ADR 008's historical conditional-backfill allowance does not authorize Task 3 historical Booking or origin backfill. At the T3-B checkpoint T3-C remained NOT STARTED.

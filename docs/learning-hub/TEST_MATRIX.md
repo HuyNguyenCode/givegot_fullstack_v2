@@ -1,10 +1,20 @@
 # Learning Hub Test Matrix
 
+T3-C.4b focused non-database verification passed 24 tests across four files. Subsequent T3-C.4f.2 passed 17 focused tests, typecheck, targeted ESLint and diff check; Windows tsx failed before discovery with uv_os_get_passwd ENOMEM and the in-process workaround passed. Form checks were static and snapshots used service fixtures. No automated browser execution is claimed.
+
+T3-C.4d.2 reported 26 focused tests PASS, typecheck, targeted ESLint and diff check PASS. T3-C.4d.3 reported 13 focused tests PASS, typecheck, targeted ESLint and diff check PASS. These overlapping runs are separate; static tests do not establish interactive browser behavior.
+
+## Subsequent T3-C.4 owner acceptance
+
+T3-C.4e reported 28 PASS, 1 FAIL, 1 BLOCKED and 2 NOT RUN. C4-20 is owner-deferred network failure handling. C4-16 lacked an eligible past-endTime PENDING/CONFIRMED EXERCISE_REVIEW fixture; its COMPLETED fixture was correctly excluded. F02-03 cross-midnight and F02-04 cross-year remain manual NOT RUN with reported automated coverage. TS03 subsequently passed by owner report; TS07 remains outstanding.
+
+T3-C.4f.2 owner retest reported BF-01–BF-13 and BF-15–BF-16 PASS, BF-14 N/A because unsuccessful server response preservation was not exercised manually. Total 15 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN and 1 N/A. Earlier BF-03 FAIL and BF-06/BF-07 BLOCKED are superseded; the earlier missing Topic selector cause remains unverified. See IMPLEMENTATION_STATE for scope and evidence.
+
 ## T3-C verification and owner manual checkpoint (2026-11-28)
 
 T3-C.1 focused non-database tests passed 47/47. T3-C.2 exercised the actual commitBookingConfirmation operation on disposable PostgreSQL: R01 ordinary confirmation, R02 distinct same-pair Space, R03 linked explicit-mode snapshot preservation, R04 repeat, R05 historical unlinked, R06 cancelled, R07 Booking/GP/ledger preservation, R08 real eventKey unique-failure rollback, and R09 two independent contending confirmations all PASS. R08 rolled back status, URL, Space, members, attachment and activities. R09 had one winner, one Space, two active members and two activities. Eleven cleanup residue counts were zero and migration 009 catalog matched preflight. Runner: tests/learning-hub/postgres/learning-booking-confirmation.test.ts. Real cancelBooking, live providers, settlement and cross-operation races were not exercised by that runner.
 
-Founder/PO manual T3-C.3 reports TS01 Discover to Space PASS, TS02 same Mentor outside Space PASS, TS03 rebook within Space BLOCKED, TS04 decline PASS, TS05 pending cancellation PASS, TS06 cancellation after confirmation PASS, TS07 repeated confirmation BLOCKED, TS08 unauthorized access PASS, TS09 null-skill workflows PASS, TS10 Bring Your Pair PASS, TS11 historical data PASS and TS12 Booking/GP/Calendar PASS. Total 10 PASS, 0 FAIL, 2 BLOCKED, 0 NOT RUN. TS03 found the Booking in the Task dropdown but mode, Booking objective and DoD could not be inspected; T3-C.4 and retest remain. TS07 duplicate Space prevention passed R04/R09, while staging notification duplication remains manually unverified and is a T3-E candidate subject to environment authorization.
+Founder/PO manual T3-C.3 reports TS01 Discover to Space PASS, TS02 same Mentor outside Space PASS, TS03 rebook within Space BLOCKED, TS04 decline PASS, TS05 pending cancellation PASS, TS06 cancellation after confirmation PASS, TS07 repeated confirmation BLOCKED, TS08 unauthorized access PASS, TS09 null-skill workflows PASS, TS10 Bring Your Pair PASS, TS11 historical data PASS and TS12 Booking/GP/Calendar PASS. Total 10 PASS, 0 FAIL, 2 BLOCKED, 0 NOT RUN. TS03 found the Booking in the Task dropdown but mode, Booking objective and DoD could not be inspected; That was the original checkpoint; TS03 subsequently passed by owner report. TS07 duplicate Space prevention passed R04/R09, while staging notification duplication remains manually unverified and is a T3-E candidate subject to environment authorization.
 
 The owner-approved typecheck repair subsequently passed npm run typecheck and an independent Founder/PO rerun, with zero errors and diff check PASS. Migration rehearsal was not rerun; the B07 diagnostic remains deferred. Historical T3-B evidence below retains its original checkpoint.
 

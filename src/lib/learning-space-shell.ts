@@ -5,6 +5,14 @@ import { prisma } from '@/lib/prisma'
  * query makes it difficult for a route to accidentally render private space
  * metadata before active membership has been established from the session.
  */
+export type SpaceBooking = {
+  id: string; startTime: Date; endTime: Date; status: string; mentorId: string; menteeId: string
+  mentor: { name: string | null }; mentee: { name: string | null }
+  learningMode: 'LIVE' | 'EXERCISE_REVIEW' | 'HYBRID' | null
+  objective: string | null; definitionOfDone: string | null
+  topicId: string | null; topic: { label: string } | null; createdAt: Date
+}
+
 export type LearningSpaceShellData = {
   id: string
   title: string
@@ -15,7 +23,7 @@ export type LearningSpaceShellData = {
   definitionOfDone: string | null
   members: Array<{ id: string; name: string | null; email: string | null }>
   topics: Array<{ id: string; label: string; state: 'ACTIVE' | 'ARCHIVED' }>
-  bookings: Array<{ id: string; startTime: Date; endTime: Date; status: string; mentorId: string; menteeId: string }>
+  bookings: SpaceBooking[]
 }
 
 export type AuthorizedLearningSpaceShellData = LearningSpaceShellData & { viewerId: string }
@@ -28,7 +36,12 @@ export async function findShell(spaceId: string): Promise<LearningSpaceShellData
       primarySkill: { select: { name: true } },
       members: { where: { status: 'ACTIVE' }, orderBy: { joinedAt: 'asc' }, select: { user: { select: { id: true, name: true, email: true } } } },
       topics: { orderBy: { createdAt: 'asc' }, select: { id: true, label: true, state: true } },
-      bookings: { orderBy: { startTime: 'asc' }, select: { id: true, startTime: true, endTime: true, status: true, mentorId: true, menteeId: true } },
+      bookings: { orderBy: [{ startTime: 'asc' }, { id: 'asc' }], select: {
+        id: true, startTime: true, endTime: true, status: true, mentorId: true, menteeId: true,
+        mentor: { select: { name: true } }, mentee: { select: { name: true } },
+        learningMode: true, objective: true, definitionOfDone: true, topicId: true,
+        topic: { select: { label: true } }, createdAt: true,
+      } },
     },
   })
   if (!space) return null

@@ -1,5 +1,13 @@
 # Learning Hub Changelog
 
+## 2026-12-06 — T3-C.4 acceptance reconciliation
+
+T3-C.4 is accepted with known limitations; T3-C.4f.2 is accepted with a known verification limitation. TS03 is owner-reported PASS; TS07 remains outstanding. The T3-C diff audit passed with non-blocking findings. The checkpoint commit awaits owner authorization; T3-D is next. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and deferred items.
+
+## 2026-11-29 — T3-C.4b Space Booking visibility
+
+Implemented the approved five-row unified list, read-only detail and Space-originated success return. See IMPLEMENTATION_STATE for ordering, projection, omissions and deferred backlog. Owner functional and visual acceptance and TS03 retest remain outstanding; TS07 remains separate.
+
 ## 2026-11-28 — Pre-T3-C.4 checkpoint
 
 T3-C.1 implementation and 47 focused tests passed; T3-C.2 production operation passed nine disposable PostgreSQL cases with cleanup. Owner manual T3-C.3 reports 10 PASS and two BLOCKED. The separate typecheck repair passed and B07 automation remains deferred. T3-C.4 is pending final scope confirmation, with TS03 retest following. See IMPLEMENTATION_STATE and TEST_MATRIX.

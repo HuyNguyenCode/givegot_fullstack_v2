@@ -116,6 +116,27 @@ test('Booking topic and objective snapshots remain stable after the space change
   assert.equal('topicId' in snapshot && snapshot.topicId, 'topic-1')
 })
 
+test('explicit independent booking values and nulls bypass Space defaults for all modes', async () => {
+  for (const learningMode of ['LIVE', 'EXERCISE_REVIEW', 'HYBRID'] as const) {
+    const { repository } = fixture()
+    const snapshot = await prepareLearningBookingSnapshot(repository, {
+      actorId: 'mentee', mentorId: 'mentor', menteeId: 'mentee', startTime, endTime,
+      selection: { learningSpaceId: 'space-1', learningMode, topicId: 'topic-1', objective: 'Booking goal', definitionOfDone: 'Booking criteria' },
+    })
+    assert.equal(snapshot.objective, 'Booking goal')
+    assert.equal(snapshot.definitionOfDone, 'Booking criteria')
+    assert.equal(snapshot.topicId, 'topic-1')
+    if (learningMode !== 'LIVE') {
+      const empty = await prepareLearningBookingSnapshot(repository, {
+        actorId: 'mentee', mentorId: 'mentor', menteeId: 'mentee', startTime, endTime,
+        selection: { learningSpaceId: 'space-1', learningMode, objective: null, definitionOfDone: null },
+      })
+      assert.equal(empty.objective, null)
+      assert.equal(empty.definitionOfDone, null)
+    }
+  }
+})
+
 test('all three modes initialize workflow state without changing legacy null-mode creation', async () => {
   for (const learningMode of ['LIVE', 'EXERCISE_REVIEW', 'HYBRID'] as const) {
     const { repository } = fixture()

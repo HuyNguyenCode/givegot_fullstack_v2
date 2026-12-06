@@ -2,7 +2,7 @@
 
 ## Current Task 3 contract
 
-T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. Eligible newly confirmed ordinary unlinked null-mode Bookings create fresh pair Spaces; existing Space-originated Bookings retain their link. Nullable skill, server-owned origin and legacy null-mode completion/GP remain as specified in IMPLEMENTATION_STATE. Space-only Tasks do not automatically provide settlement evidence. Space members have no permanent Mentor/Mentee roles; Booking and Task roles remain operation-specific.
+T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## Task 3 T3-B amendment (2026-11-24)
@@ -97,6 +97,8 @@ FulfillmentStatus is separate from BookingStatus; I1 added its terminal labels a
 - A response window is measured from `deliveredAt`; 72 hours is the proposed default and remains an owner-reviewable production policy.
 - Settlement conditionally claims the eligible record inside a transaction, credits exactly once, and writes immutable TransactionLog and deduplicated LearningActivity evidence.
 - A dispute prevents automated settlement.
+
+Space Objective and DoD are independent of Booking Objective and DoD. New Space-originated Booking forms start both empty, retain LIVE Objective validation, and submit independently entered values or explicit null where permitted. The shared snapshot service retains its omitted-field Space fallback for other callers. See IMPLEMENTATION_STATE.
 
 ## Target domain model
 

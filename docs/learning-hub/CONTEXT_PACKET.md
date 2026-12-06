@@ -1,8 +1,10 @@
 # Learning Hub Context Packet
 
+T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
+
 ## Current Task 3 checkpoint
 
-T3-C.1 and T3-C.2 are PASS, and the core implementation is technically verified. Owner manual acceptance is partially blocked, with TS03 and TS07 outstanding. T3-C.4 Space Booking Visibility & Detail is PENDING / NOT IMPLEMENTED and is the next development task after final scope confirmation. T3-D through T3-G and I2 remain NOT STARTED. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and scope. T3-C.3 owner manual results are 10 PASS and 2 BLOCKED. TS03 awaits T3-C.4 and retest; TS07 notification duplication awaits authorized verification. Typecheck repair passed; B07 remains manual PASS with its automation diagnostic deferred. Space linkage alone does not enroll mode-aware fulfillment. See IMPLEMENTATION_STATE.
+T3-C.1 and T3-C.2 passed focused implementation and disposable PostgreSQL verification. Original T3-C.3 results remain historical; subsequent owner evidence records TS03 PASS and TS07 outstanding. I1 retains its existing limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## Historical T3-B checkpoint (2026-11-24)
@@ -134,6 +136,8 @@ Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMEN
 
 ## Fixed product decisions
 
+- Space and Booking Objective/DoD are independent. New Space-originated Booking forms start Objective and optional DoD empty and send independent values or explicit null where validation permits. The shared omitted-field fallback remains for other callers. See MASTER_SPEC and IMPLEMENTATION_STATE.
+
 - LearningSpace is persistent across multiple Bookings.
 - Booking remains the session, schedule, attendance, cancellation, dispute, review, escrow, and GivePoint transaction.
 - `primarySkill` is mutable with audit/notification; history retains prior provenance.
@@ -190,7 +194,7 @@ Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMEN
 
 ## Next task
 
-T3-C.4 is the next development task after final scope confirmation and remains PENDING / NOT IMPLEMENTED. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The current Task 3 checkpoint above controls; dated evidence remains in its owning historical checkpoint.
+T3-D Space Setup UI is the next implementation phase after the owner-authorized checkpoint commit; no work starts automatically. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The current Task 3 checkpoint above controls; dated evidence remains in its owning historical checkpoint.
 
 ## Completion contract
 

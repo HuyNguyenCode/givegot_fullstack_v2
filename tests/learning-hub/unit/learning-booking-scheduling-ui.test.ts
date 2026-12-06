@@ -27,10 +27,20 @@ test('LIVE and HYBRID submit slotId with complete LearningSpace selection', () =
     'learningMode,',
     'topicId: topicId || null',
     'objective: objective.trim() || null',
-    'definitionOfDone: learningContext.definitionOfDone',
+    'definitionOfDone: definitionOfDone.trim() || null',
   ]) {
     assert.ok(bookingPage.includes(field), `missing LearningSpace selection field: ${field}`)
   }
+})
+
+test('Space booking fields start independently and retain drafts until success', () => {
+  assert.match(bookingPage, /\[objective, setObjective\] = useState\(''\)/)
+  assert.match(bookingPage, /\[definitionOfDone, setDefinitionOfDone\] = useState\(''\)/)
+  assert.doesNotMatch(bookingPage, /setObjective\(result\.context\.objective/)
+  assert.match(bookingPage, /value=\{definitionOfDone\} onChange=\{\(event\) => setDefinitionOfDone\(event\.target\.value\)\}/)
+  assert.match(bookingPage, /if \(result\.success\) \{\s*setObjective\(''\)\s*setDefinitionOfDone\(''\)/)
+  assert.match(bookingPage, /learningContext\.topics\.map/)
+  assert.match(bookingPage, /learningMode === 'LIVE' && learningContext && !objective\.trim\(\)/)
 })
 
 test('empty or stale LIVE/HYBRID availability never falls back to manual time entry', () => {
