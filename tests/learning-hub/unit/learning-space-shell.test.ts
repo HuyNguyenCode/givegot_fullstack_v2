@@ -26,6 +26,15 @@ test('member render contains the authorized LearningSpace shell', () => {
   assert.match(html, /Tài nguyên/)
 })
 
+test('skill setup is non-blocking and archived Spaces do not offer skill mutation', () => {
+  const html = renderToStaticMarkup(createElement(LearningSpaceShell, { space: { ...memberShell, primarySkillName: 'Chưa thiết lập' }, skills: [{ id: 'skill', name: 'Kỹ năng' }] }))
+  assert.match(html, /Chọn kỹ năng chính/)
+  assert.match(html, /khi bạn sẵn sàng/)
+  assert.match(html, /Tài nguyên/)
+  const archived = renderToStaticMarkup(createElement(LearningSpaceShell, { space: { ...memberShell, state: 'ARCHIVED' } }))
+  assert.doesNotMatch(archived, />Đổi kỹ năng chính<|>Chọn kỹ năng chính</)
+})
+
 test('nonmember rejection stops before private metadata is queried', async () => {
   let queried = false
   await assert.rejects(() => loadLearningSpaceShell('private-space', {

@@ -5,6 +5,7 @@ import { findShell, loadLearningSpaceShell, type AuthorizedLearningSpaceShellDat
 import { learningSpaceRepository } from '@/lib/learning-space-service'
 import { isAuthorizationError, requireLearningSpaceMember } from '@/lib/server-authorization'
 import { listLearningResources } from '@/lib/learning-resource-service'
+import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,5 +29,6 @@ export default async function LearningSpacePage({ params, searchParams }: { para
   // route response from disclosing whether a private space exists.
   if (!space) notFound()
   const resourceData = await listLearningResources(spaceId, 'materials')
-  return <LearningSpaceShell key={space.id} space={space} showFirstValue={onboarding === 'invite'} resources={resourceData.resources} quota={resourceData.quota} />
+  const skills = await prisma.skill.findMany({ where: { status: 'APPROVED' }, orderBy: { name: 'asc' }, select: { id: true, name: true } })
+  return <LearningSpaceShell key={space.id} space={space} skills={skills} showFirstValue={onboarding === 'invite'} resources={resourceData.resources} quota={resourceData.quota} />
 }

@@ -4,7 +4,7 @@
 
 Calendar/Meet creation occurs before the database confirmation claim. A failed or losing confirmation can leave an external event. Provider compensation remains deferred; see IMPLEMENTATION_STATE.
 
-T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX. BUG-01 remains P2 OPEN / DEFERRED, including confirmation-versus-decline; confirmation-versus-cancellation races and external Calendar/Meet compensation remain deferred. R-004, R-010 and R-017 retain their existing gates. B07 automation remains deferred.
+T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX. BUG-01, confirmation/cancellation races, provider compensation and B07 automation remain deferred. R-004, R-010 and R-017 retain their gates.
 
 
 ## T3-B migration 009 checkpoint (2026-11-24)
@@ -41,7 +41,7 @@ Severity and likelihood are qualitative. `Open baseline` means verified before a
 
 ## Immediate gates
 
-- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE, T3-C core is technically verified, and T3-C.4 is accepted with known limitations; T3-D is next after the owner-authorized checkpoint commit. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
+- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE, T3-C core is technically verified, and T3-C.4 is accepted with known limitations and T3-D is Founder accepted; T3-E is next. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
 
 - R-001 through R-003 are closed. LearningSpace realtime is private and authorized through B2 active-membership lookup.
 - B1 supplied executable evidence for R-008, R-009, R-014, and the migration portion of R-016. Shared deployment still follows the rollback note and never uses `db push`.

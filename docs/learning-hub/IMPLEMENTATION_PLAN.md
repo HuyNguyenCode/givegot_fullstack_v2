@@ -2,7 +2,7 @@
 
 ## Current Task 3 execution checkpoint
 
-T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 Downstream compatibility: I2 preserves legacy settlement for linked null-mode Bookings and does not treat generic Space Tasks as financial evidence. I3 preserves null-mode cron eligibility. J1 coordinates with T3-E to avoid duplicate notifications. K1 preserves same-Space rebooking and accounts for T3-C.4 visibility without authorizing A11, a Discover picker or automatic reuse. K2 handles missing primary skill and separates activity from ledger evidence. L1 treats null origin as unknown, distinguishes both origins, does not equate USER_INITIATED with Bring Your Pair, and does not automatically count system Space creation as user activation. Existing release gates remain.
 
@@ -61,7 +61,7 @@ The registry and historical task evidence below retain their original sequence.
 - Prefer additive changes. Stop for owner review before changing GivePoint policy, privacy, or an irreversible migration.
 - Do not combine two high-risk areas such as authorization and settlement, migration and UI, or storage and AI.
 - Stage explicit paths only; never clean, reset, or absorb unrelated user changes.
-- Use the current Task 3 checkpoint: T3-B COMPLETE, T3-C.4 accepted with known limitations, with T3-D next after the owner-authorized checkpoint commit. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
+- Use the current Task 3 checkpoint: T3-C COMPLETE and T3-D Founder accepted, with T3-E next after the checkpoint. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
 
 ## Task registry
 
@@ -112,7 +112,7 @@ Every P0 requirement has an implementation owner and named test placeholders. De
 | --- | --- | --- |
 | LH 001 | C1 | LH001-U, LH001-I, LH001-S |
 | LH 002 | C1, C2 | LH002-U, LH002-I, LH002-C |
-| LH 010 | B1, B2, D1; T3-B complete; T3-C technically verified; T3-D NOT STARTED | LH010-U, LH010-I, LH010-L; T3-B: 71 focused tests and 45 distinct PostgreSQL cases, see TEST_MATRIX; T3-C automatic linkage technically verified; T3-D setup pending |
+| LH 010 | B1, B2, D1; T3-B, T3-C and T3-D complete | LH010-U, LH010-I, LH010-L; T3-B: 71 focused tests and 45 distinct PostgreSQL cases; T3-C automatic confirmation linkage verified; T3-D setup COMPLETE and Founder accepted, with 17/17 manual acceptance cases PASS; see TEST_MATRIX |
 | LH 011 | B1, B2, D1 | LH011-U, LH011-I, LH011-L |
 | LH 012 | B2, D1 | LH012-U, LH012-I, LH012-C |
 | LH 020 | E1, I1 | LH020-U, LH020-I, LH020-R |

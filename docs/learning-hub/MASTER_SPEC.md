@@ -2,7 +2,7 @@
 
 ## Current Task 3 contract
 
-T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## Task 3 T3-B amendment (2026-11-24)

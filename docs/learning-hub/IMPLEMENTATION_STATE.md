@@ -1,10 +1,18 @@
 # Learning Hub Implementation State
 
-T3-C.4 is ACCEPTED WITH KNOWN LIMITATIONS. T3-C.4f.2 is ACCEPTED WITH KNOWN VERIFICATION LIMITATION. TS03 is owner-reported PASS; TS07 remains outstanding and is a T3-E candidate subject to environment authorization. The pre-commit diff audit passed with non-blocking findings. Checkpoint commit is pending owner authorization. T3-D Space Setup UI is the next implementation phase; T3-E through T3-G and I2/I3 remain NOT STARTED. Task 3 is not complete. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 Deferred backlog, owner priority pending: Booking GivePoint Display awaits verified I2/I3 settlement and an agreed ledger interpretation. Auto-expand, page selection and highlight of a newly created Booking remain deferred.
 
 Functional acceptance is recorded subject to known limitations. Final visual/design acceptance is not claimed. The broader Learning Hub UI/UX redesign remains outside T3-C.4.
+
+## T3-D Space Setup UI checkpoint
+
+T3-D is COMPLETE and Founder accepted. Existing approved Skill catalog loads after membership authorization. Both eligible active members can assign an unset Primary Skill or change it through the existing primarySkill PATCH, account eligibility, lifecycle, activity and expectedVersion contracts. Inline guidance is non-blocking; the shared Space version and existing details editor, archive/restore and T3-C.4 Booking behavior remain. No schema, migration, service or business-rule changes were required.
+
+Six focused test files passed 38 tests; a subsequent shell rerun passed 7/7. These overlapping counts are separate. npm run typecheck, targeted ESLint and git diff --check passed. No real PostgreSQL or automated browser testing was performed for T3-D. Founder manual acceptance reported 17 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN and 0 N/A, resolving the earlier manual-verification limitations. D-UAT-01–17 covered null-skill access, non-blocking setup, first assignment, persistence, change, cancel, shared version, other member visibility and mutation, conflict, archive/restore, Booking visibility/detail, Booking independence, historical preservation and failed update.
+
+Open non-blocking finding: the UI distinguishes assignment from change using the fallback label “Chưa thiết lập”. An approved Skill with that exact name can receive assignment copy; persistence uses Skill ID. No persistence defect was reported.
 
 ## T3-C.4 accepted contract
 
