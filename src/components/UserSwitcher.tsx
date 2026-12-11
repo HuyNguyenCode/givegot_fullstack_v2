@@ -4,6 +4,7 @@ import { useUser } from '@/contexts/UserContext'
 import Image from 'next/image'
 import { Wallet } from 'lucide-react'
 import { SignOutButton } from './SignOutButton'
+import { NotificationBell } from './NotificationBell'
 
 export function UserSwitcher() {
   const { currentUser, allUsers, switchUser, isLoading, isDevMode } = useUser()
@@ -54,6 +55,7 @@ export function UserSwitcher() {
         </div>
 
         <div className="flex items-center gap-3">
+          {currentUser && <div className="rounded-full bg-white"><NotificationBell key={currentUser.id} userId={currentUser.id} /></div>}
           <a
             href="/profile"
             className="text-white/90 hover:text-white transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg"
