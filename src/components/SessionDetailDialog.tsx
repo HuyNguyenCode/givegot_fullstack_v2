@@ -10,6 +10,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState, useTransition } from 'react'
+import { resolveDashboardBookingSpace } from '@/actions/notifications'
 import {
   acceptBooking,
   declineBooking,
@@ -82,6 +83,24 @@ const ROLE_LABEL: Record<SessionRole, string> = {
 }
 
 // ── Main Component ────────────────────────────────────────────────────────────
+
+function BookingSpaceEntry({ bookingId }: { bookingId: string }) {
+  const [spaceId, setSpaceId] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    resolveDashboardBookingSpace(bookingId).then(id => {
+      if (active) setSpaceId(id)
+    }).catch(() => {
+      if (active) setSpaceId(null)
+    })
+    return () => { active = false }
+  }, [bookingId])
+
+  return spaceId ? <Link href={`/learning/${encodeURIComponent(spaceId)}`} className="inline-flex rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700">
+    Mở không gian học
+  </Link> : null
+}
 
 export default function SessionDetailDialog({
   open,
@@ -274,6 +293,9 @@ export default function SessionDetailDialog({
           {/* Both the teaching and learning calendars use this shared dialog.
               A cancelled item therefore exposes the recorded point/Trust
               outcome to either participant when they open it again. */}
+          {s.type === 'booking' && s.bookingId && (
+            <BookingSpaceEntry key={`${currentUserId}:${s.bookingId}`} bookingId={s.bookingId} />
+          )}
           {s.type === 'booking' && s.bookingStatus === 'CANCELLED' && s.bookingId && (
             <CancellationReceiptDetails key={s.bookingId} bookingId={s.bookingId} userId={currentUserId} />
           )}

@@ -2,7 +2,7 @@
 
 ## Current Task 3 execution checkpoint
 
-T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 Downstream compatibility: I2 preserves legacy settlement for linked null-mode Bookings and does not treat generic Space Tasks as financial evidence. I3 preserves null-mode cron eligibility. J1 coordinates with T3-E to avoid duplicate notifications. K1 preserves same-Space rebooking and accounts for T3-C.4 visibility without authorizing A11, a Discover picker or automatic reuse. K2 handles missing primary skill and separates activity from ledger evidence. L1 treats null origin as unknown, distinguishes both origins, does not equate USER_INITIATED with Bring Your Pair, and does not automatically count system Space creation as user activation. Existing release gates remain.
 
@@ -61,7 +61,7 @@ The registry and historical task evidence below retain their original sequence.
 - Prefer additive changes. Stop for owner review before changing GivePoint policy, privacy, or an irreversible migration.
 - Do not combine two high-risk areas such as authorization and settlement, migration and UI, or storage and AI.
 - Stage explicit paths only; never clean, reset, or absorb unrelated user changes.
-- Use the current Task 3 checkpoint: T3-C COMPLETE and T3-D Founder accepted, with T3-E next after the checkpoint. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
+- Use the current Task 3 checkpoint: T3-C COMPLETE and T3-D and T3-E Founder accepted, with T3-F next after the checkpoint. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 pending. I1 and migration 008 retain their historical TEST/STAGING evidence. R-004, R-010, and R-017 retain their release gates.
 
 ## Task registry
 

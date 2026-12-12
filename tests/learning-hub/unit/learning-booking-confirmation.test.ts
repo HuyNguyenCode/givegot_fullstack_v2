@@ -108,7 +108,9 @@ test('ordinary confirmation persists a fresh active pair Space, linkage, URL and
     { learningSpaceId: 'existing-space', userId: 'mentor', status: 'ACTIVE' },
     { learningSpaceId: 'existing-space', userId: 'learner', status: 'ACTIVE' },
   )
-  assert.deepEqual(await f.confirm(), { learningSpaceId: 'new-space' })
+  assert.deepEqual(await f.confirm(), { learningSpaceId: 'new-space', createdSpace: {
+    bookingId: 'booking', spaceId: 'new-space', mentorId: 'mentor', menteeId: 'learner',
+  } })
   assert.equal(f.booking.status, 'CONFIRMED')
   assert.equal(f.booking.meetingUrl, meetingUrl)
   assert.equal(f.booking.learningSpaceId, 'new-space')
@@ -156,7 +158,7 @@ test('confirmation preserves a linked archived Space and all Booking modes and s
 
 test('a missing Meet URL remains non-blocking for ordinary confirmation', async () => {
   const f = fixture()
-  assert.deepEqual(await f.confirm('mentor', null), { learningSpaceId: 'new-space' })
+  assert.equal((await f.confirm('mentor', null))?.createdSpace?.spaceId, 'new-space')
   assert.equal(f.booking.meetingUrl, null)
 })
 

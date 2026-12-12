@@ -29,6 +29,8 @@ export function commitBookingConfirmation(
     }
 
     const space = await createSpaceForBookingConfirmation(tx, booking)
-    return { learningSpaceId: space.id }
+    return { learningSpaceId: space.id, createdSpace: {
+      bookingId: booking.id, spaceId: space.id, mentorId: booking.mentorId, menteeId: booking.menteeId,
+    } }
   }, { isolationLevel: 'ReadCommitted' })
 }

@@ -18,6 +18,7 @@ import { requireAdminUser, requireAuthenticatedUser } from '@/lib/server-authori
 import { privateUserChannel } from '@/lib/realtime-channels'
 import { mirrorTerminalFulfillment } from '@/lib/learning-fulfillment-service'
 import { commitBookingConfirmation } from '@/lib/learning-booking-confirmation'
+import { notifyBookingSpaceIntroduction } from '@/lib/booking-space-introduction'
 import {
   LearningBookingAuthorizationError,
   LearningBookingValidationError,
@@ -645,7 +646,9 @@ export async function acceptBooking(bookingId: string, mentorId: string): Promis
       ? ` Your Google Meet link is ready: ${meetingUrl}`
       : ' Check your dashboard to join the session.'
 
-    await createNotification(
+    if (confirmation.createdSpace) {
+      await notifyBookingSpaceIntroduction(confirmation.createdSpace, createNotification)
+    } else await createNotification(
       booking.menteeId,
       'Booking Accepted!',
       `${mentorName} has accepted your booking request. Your session is confirmed!${meetMessage}`,

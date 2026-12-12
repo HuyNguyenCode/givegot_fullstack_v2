@@ -1,15 +1,18 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, type RefObject } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { Bell, BookOpen, Sparkles, Coins, Settings, Check, CheckCheck } from 'lucide-react'
 import {
   getUserNotifications,
   markNotificationAsRead,
   markAllNotificationsAsRead,
+  resolveBookingSpaceIntroduction,
   type NotificationItem,
 } from '@/actions/notifications'
 import { NotificationType } from '@prisma/client'
+import { parseBookingSpaceIntroduction } from '@/lib/booking-space-introduction'
 
 interface Props {
   userId: string
@@ -30,6 +33,36 @@ function timeAgo(date: Date): string {
   return `${Math.floor(diff / 86400)} ngày trước`
 }
 
+function BookingSpaceIntroduction({ spaceId, onDismiss, returnFocus }: { spaceId: string; onDismiss: () => void; returnFocus: RefObject<HTMLButtonElement | null> }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const element = dialog.current
+    const trigger = returnFocus.current
+    element?.showModal()
+    return () => {
+      element?.close()
+      trigger?.focus()
+    }
+  }, [returnFocus])
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="booking-space-introduction-title"
+      onCancel={event => { event.preventDefault(); onDismiss() }}
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-6 shadow-xl backdrop:bg-black/50"
+    >
+      <h2 id="booking-space-introduction-title" className="text-lg font-semibold text-gray-900">Không gian học của bạn đã sẵn sàng!</h2>
+      <p className="mt-2 text-sm text-gray-700">Đây là nơi hai bạn có thể đặt mục tiêu, chia sẻ tài liệu, giao bài tập và nhận phản hồi sau mỗi buổi học. Bạn có thể thiết lập không gian sau.</p>
+      <div className="mt-5 flex flex-wrap justify-end gap-3">
+        <button type="button" onClick={onDismiss} className="rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100">Để sau</button>
+        <Link href={`/learning/${encodeURIComponent(spaceId)}`} onClick={onDismiss} className="rounded-lg bg-purple-600 px-3 py-2 text-sm font-medium text-white hover:bg-purple-700">Mở không gian học</Link>
+      </div>
+    </dialog>
+  )
+}
+
 export function NotificationBell({ userId }: Props) {
   const router = useRouter()
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
@@ -37,21 +70,30 @@ export function NotificationBell({ userId }: Props) {
   const [isLoading, setIsLoading] = useState(true)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const [introduction, setIntroduction] = useState<{ userId: string; spaceId: string } | null>(null)
+  const clickVersion = useRef(0)
 
   const unreadCount = notifications.filter(n => !n.isRead).length
 
-  const fetchNotifications = useCallback(async () => {
-    const data = await getUserNotifications(userId)
-    setNotifications(data)
-    setIsLoading(false)
-  }, [userId])
-
   // Initial fetch + polling every 30 seconds for near-realtime feel
   useEffect(() => {
+    let active = true
+    const fetchNotifications = () => {
+      void getUserNotifications(userId).then(data => {
+        if (!active) return
+        setNotifications(data)
+        setIsLoading(false)
+      }).catch(() => {
+        if (active) setIsLoading(false)
+      })
+    }
     fetchNotifications()
     const interval = setInterval(fetchNotifications, 30_000)
-    return () => clearInterval(interval)
-  }, [fetchNotifications])
+    return () => {
+      active = false
+      clearInterval(interval)
+    }
+  }, [userId])
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -69,13 +111,20 @@ export function NotificationBell({ userId }: Props) {
   }, [])
 
   const handleNotificationClick = async (notification: NotificationItem) => {
+    const click = ++clickVersion.current
     if (!notification.isRead) {
       setNotifications(prev =>
         prev.map(n => (n.id === notification.id ? { ...n, isRead: true } : n))
       )
       await markNotificationAsRead(notification.id, userId)
     }
+    if (click !== clickVersion.current) return
     setIsOpen(false)
+    if (notification.type === 'BOOKING' && parseBookingSpaceIntroduction(notification.link)) {
+      const spaceId = await resolveBookingSpaceIntroduction(notification.id).catch(() => null)
+      if (spaceId && click === clickVersion.current) setIntroduction({ userId, spaceId })
+      return
+    }
     if (notification.link) {
       router.push(notification.link)
     }
@@ -88,6 +137,9 @@ export function NotificationBell({ userId }: Props) {
 
   return (
     <div className="relative">
+      {introduction?.userId === userId && (
+        <BookingSpaceIntroduction spaceId={introduction.spaceId} returnFocus={buttonRef} onDismiss={() => setIntroduction(null)} />
+      )}
       {/* Bell button */}
       <button
         ref={buttonRef}

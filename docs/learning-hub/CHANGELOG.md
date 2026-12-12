@@ -1,12 +1,16 @@
 # Learning Hub Changelog
 
+## T3-E Founder acceptance and documentation closure
+
+T3-E is COMPLETE and Founder accepted: 39 focused tests across five files and 18/18 owner manual cases passed; typecheck, targeted ESLint and diff check passed. TS07 is accepted with known verification limitations, not an exactly-once delivery claim. T3-F is NEXT / NOT STARTED and the T3-E checkpoint commit is pending. See IMPLEMENTATION_STATE for the J1 handoff and TEST_MATRIX for evidence.
+
 ## T3-D Founder acceptance
 
-T3-D Space Setup UI is complete and Founder accepted. Focused verification passed 38 tests across six files and a separate 7/7 shell rerun; typecheck, targeted ESLint and diff check passed. Founder D-UAT-01–17 passed. The fallback-label copy finding remains open and non-blocking. T3-E is next; the T3-D checkpoint commit is pending. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-D Space Setup UI is complete and Founder accepted. Focused verification passed 38 tests across six files and a separate 7/7 shell rerun; typecheck, targeted ESLint and diff check passed. Founder D-UAT-01–17 passed. The fallback-label copy finding remains open and non-blocking. At that checkpoint T3-E was next and the T3-D checkpoint commit was pending. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 ## 2026-12-06 — T3-C.4 acceptance reconciliation
 
-T3-C.4 is accepted with known limitations; T3-C.4f.2 is accepted with a known verification limitation. TS03 is owner-reported PASS; TS07 remains outstanding. The T3-C diff audit passed with non-blocking findings. The checkpoint commit awaits owner authorization; T3-D is next. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and deferred items.
+T3-C.4 is accepted with known limitations; T3-C.4f.2 is accepted with a known verification limitation. TS03 is owner-reported PASS; TS07 was then outstanding. The T3-C diff audit passed with non-blocking findings. The checkpoint commit awaits owner authorization; T3-D is next. See IMPLEMENTATION_STATE and TEST_MATRIX for evidence and deferred items.
 
 ## 2026-11-29 — T3-C.4b Space Booking visibility
 

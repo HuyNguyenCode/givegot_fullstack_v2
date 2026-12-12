@@ -2,7 +2,7 @@
 
 ## Current T3-C verification
 
-T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. Preserve the T3-E introduction, Dashboard entry and ordinary notification behavior; TS07 evidence and limits are recorded in TEST_MATRIX. J1 must not downgrade its existing reliability requirements.
 
 
 T3-D regression boundary: both eligible members can assign or change Primary Skill with the shared expectedVersion and existing authorization. Null-skill access remains non-blocking, archived writes remain restricted, and details editing and T3-C.4 Booking behavior remain available under their existing contracts. See TEST_MATRIX for verification.

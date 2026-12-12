@@ -2,7 +2,7 @@
 
 ## Current Task 3 contract
 
-T3-A and T3-B are COMPLETE. T3-C is COMPLETE, committed and pushed. T3-D Space Setup UI is COMPLETE and Founder accepted. The T3-D checkpoint commit is pending. T3-E is NEXT and NOT STARTED; T3-F, T3-G, I2 and I3 remain NOT STARTED. TS07 remains outstanding. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## Task 3 T3-B amendment (2026-11-24)

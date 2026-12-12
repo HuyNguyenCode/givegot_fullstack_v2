@@ -4,6 +4,33 @@ import { prisma } from '@/lib/prisma'
 import { NotificationType } from '@prisma/client'
 import { revalidatePath } from 'next/cache'
 import { requireAuthenticatedUser } from '@/lib/server-authorization'
+import { findAccessibleBookingSpace } from '@/lib/booking-space-access'
+import { parseBookingSpaceIntroduction } from '@/lib/booking-space-introduction'
+
+export async function resolveBookingSpaceIntroduction(notificationId: string): Promise<string | null> {
+  if (typeof notificationId !== 'string' || !notificationId.trim()) return null
+  try {
+    const actor = await requireAuthenticatedUser()
+    const notification = await prisma.notification.findFirst({
+      where: { id: notificationId, userId: actor.id, type: 'BOOKING' },
+      select: { link: true },
+    })
+    const reference = parseBookingSpaceIntroduction(notification?.link ?? null)
+    if (!reference) return null
+    return await findAccessibleBookingSpace(actor.id, reference.bookingId, reference.spaceId)
+  } catch {
+    return null
+  }
+}
+
+export async function resolveDashboardBookingSpace(bookingId: string): Promise<string | null> {
+  try {
+    const actor = await requireAuthenticatedUser()
+    return await findAccessibleBookingSpace(actor.id, bookingId)
+  } catch {
+    return null
+  }
+}
 
 // ==========================================
 // NOTIFICATION QUERIES
