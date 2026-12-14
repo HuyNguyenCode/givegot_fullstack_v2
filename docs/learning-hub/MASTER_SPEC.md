@@ -2,7 +2,7 @@
 
 ## Current Task 3 contract
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 ## Task 3 T3-B amendment (2026-11-24)

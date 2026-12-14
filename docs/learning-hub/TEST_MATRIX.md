@@ -1,5 +1,24 @@
 # Learning Hub Test Matrix
 
+## T3-F verification and Founder LOCAL acceptance
+
+AC-15: PASS — implemented and Founder accepted in LOCAL; deployed-origin configuration and unrestricted production-recipient delivery remain unverified. T3-F.2 reported 14/14 focused automated tests across three files: one new template-rendering test plus existing confirmation and T3-E tests. npm run typecheck, targeted ESLint and git diff --check passed. Windows startup hit uv_os_get_passwd ENOMEM before discovery; the existing in-process tsx/cjs workaround passed, with no permanent host fix claimed. The first new rendering test failed with synchronous rendering of a suspending component; the existing asynchronous React Email renderer passed. Template rendering with/without the link was automated; action URL construction and failure boundary were supported by source inspection, not a new end-to-end action test. Existing winner-only evidence was reused. Codex did not access a database or send email during implementation.
+
+FOUNDER-REPORTED LOCAL REAL EMAIL AND BROWSER UAT: 10 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN, 0 N/A. Codex did not independently reproduce it; no automated browser, STAGING or PRODUCTION acceptance is claimed.
+
+| Case | Founder-reported result |
+| --- | --- |
+| F-UAT-01 | PASS — ordinary confirmation, Space creation and Learner email receipt. |
+| F-UAT-02 | PASS — subject, session information, Dashboard CTA and Meet guidance. |
+| F-UAT-03 | PASS — introduction and Space CTA in delivered email. |
+| F-UAT-04 | PASS — LOCAL origin and correct created Space ID. |
+| F-UAT-05 | PASS — authenticated authorized entry. |
+| F-UAT-06 | PASS — logged-out sign-in and return to correct Space. |
+| F-UAT-07 | PASS — unrelated authenticated account denied. |
+| F-UAT-08 | PASS — null-skill Space access. |
+| F-UAT-09 | PASS — existing-Space confirmation retains prior email without new-Space introduction; separate existing-Space CTA enhancement owner-deferred. |
+| F-UAT-10 | PASS — T3-E introductions and recipients remain compatible. |
+
 ## T3-E verification and Founder acceptance
 
 Reported implementation checks: 39 focused tests PASS across five files; full-project typecheck PASS; targeted ESLint on nine changed files PASS; git diff --check PASS. The normal tsx --test invocation failed before discovery with uv_os_get_passwd ENOMEM; the existing in-process tsx/cjs bootstrap passed. Evidence includes unit tests, mock service/query tests and static/source assertions; these do not constitute automated browser verification.

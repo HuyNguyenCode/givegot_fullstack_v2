@@ -1,8 +1,12 @@
 # Learning Hub Changelog
 
+## T3-F Founder acceptance and closure
+
+T3-F is COMPLETE and Founder accepted: 14/14 focused tests and 10/10 Founder-reported LOCAL real-email/browser UAT passed; AC-15 is PASS in LOCAL. T3-G is next / not started and the T3-F checkpoint commit is pending. See IMPLEMENTATION_STATE for the T3-F/J1 handoff and TEST_MATRIX for evidence and limits.
+
 ## T3-E Founder acceptance and documentation closure
 
-T3-E is COMPLETE and Founder accepted: 39 focused tests across five files and 18/18 owner manual cases passed; typecheck, targeted ESLint and diff check passed. TS07 is accepted with known verification limitations, not an exactly-once delivery claim. T3-F is NEXT / NOT STARTED and the T3-E checkpoint commit is pending. See IMPLEMENTATION_STATE for the J1 handoff and TEST_MATRIX for evidence.
+T3-E is COMPLETE and Founder accepted: 39 focused tests across five files and 18/18 owner manual cases passed; typecheck, targeted ESLint and diff check passed. TS07 is accepted with known verification limitations, not an exactly-once delivery claim. At that historical checkpoint T3-F was next and the T3-E checkpoint commit was pending; T3-E was subsequently committed at 6a810f3. See IMPLEMENTATION_STATE for the J1 handoff and TEST_MATRIX for evidence.
 
 ## T3-D Founder acceptance
 

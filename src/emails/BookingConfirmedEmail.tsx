@@ -18,6 +18,7 @@ export interface BookingConfirmedEmailProps {
   startTimeFormatted: string
   meetingUrl?: string | null
   dashboardUrl: string
+  spaceUrl?: string
 }
 
 export default function BookingConfirmedEmail({
@@ -26,6 +27,7 @@ export default function BookingConfirmedEmail({
   startTimeFormatted,
   meetingUrl,
   dashboardUrl,
+  spaceUrl,
 }: BookingConfirmedEmailProps) {
   return (
     <Html lang="vi">
@@ -68,6 +70,17 @@ export default function BookingConfirmedEmail({
               Xem chi tiết buổi học
             </Button>
 
+            {spaceUrl && (
+              <Section className="my-6">
+                <Heading className="text-lg font-bold text-slate-900">Không gian học của bạn đã sẵn sàng!</Heading>
+                <Text className="text-base leading-7 text-slate-600">
+                  GiveGot đã tạo một không gian học tập cho hai bạn để cùng thiết lập mục tiêu, chia sẻ tài liệu và hoàn thành bài tập qua nhiều buổi học.
+                </Text>
+                <Button href={spaceUrl} className="box-border rounded-lg bg-violet-600 px-6 py-3 text-center text-sm font-bold text-white">
+                  Vào không gian học
+                </Button>
+              </Section>
+            )}
             <Hr className="my-6 border-slate-200" />
             <Text className="m-0 text-xs leading-5 text-slate-400">
               Email tự động từ GiveGot — nhớ vào lớp đúng giờ để buổi học thật trọn vẹn nha 💜

@@ -1,9 +1,11 @@
 # Learning Hub Regression Checklist
 
-## Current T3-C verification
+## Current Task 3 verification
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. Preserve the T3-E introduction, Dashboard entry and ordinary notification behavior; TS07 evidence and limits are recorded in TEST_MATRIX. J1 must not downgrade its existing reliability requirements.
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. Preserve the T3-E introduction, Dashboard entry and ordinary notification behavior; TS07 evidence and limits are recorded in TEST_MATRIX. J1 must not downgrade its existing reliability requirements.
 
+
+T3-F regression boundary: preserve the winner-only new-Space introduction in the existing single Learner email, conditional spaceUrl and correct destination, subject, Dashboard CTA and Meet guidance. Existing-Space confirmations retain their existing email behavior. Preserve authorized authenticated and logged-out entry, denial of unauthorized access, null-skill accessibility, email failure isolation and T3-E notification behavior. See TEST_MATRIX for 14/14 focused tests, 10/10 Founder LOCAL UAT and their verification limitations.
 
 T3-D regression boundary: both eligible members can assign or change Primary Skill with the shared expectedVersion and existing authorization. Null-skill access remains non-blocking, archived writes remain restricted, and details editing and T3-C.4 Booking behavior remain available under their existing contracts. See TEST_MATRIX for verification.
 

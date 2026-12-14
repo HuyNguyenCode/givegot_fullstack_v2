@@ -659,6 +659,17 @@ export async function acceptBooking(bookingId: string, mentorId: string): Promis
     // ── Transactional email (additive, non-blocking) ────────────────────────
     if (mentee?.email) {
       try {
+        let spaceUrl: string | undefined
+        if (confirmation.createdSpace) {
+          try {
+            const base = new URL(getAppUrl())
+            if (base.protocol === 'http:' || base.protocol === 'https:') {
+              spaceUrl = `${base.origin}/learning/${encodeURIComponent(confirmation.createdSpace.spaceId)}`
+            }
+          } catch {
+            // Keep the existing confirmation email if the optional URL is invalid.
+          }
+        }
         await sendEmail({
           to: mentee.email,
           subject: `${mentorName} đã xác nhận buổi học của bạn trên GiveGot! 🎉`,
@@ -668,6 +679,7 @@ export async function acceptBooking(bookingId: string, mentorId: string): Promis
             startTimeFormatted: formatEmailDateTime(booking.startTime),
             meetingUrl,
             dashboardUrl: `${getAppUrl()}/dashboard`,
+            spaceUrl,
           }),
         })
       } catch (emailError) {

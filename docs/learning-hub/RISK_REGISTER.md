@@ -1,10 +1,12 @@
 # Learning Hub Risk Register
 
-## Current T3-C checkpoint
+## Current Task 3 checkpoint
 
 Calendar/Meet creation occurs before the database confirmation claim. A failed or losing confirmation can leave an external event. Provider compensation remains deferred; see IMPLEMENTATION_STATE.
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D is COMPLETE and Founder accepted. T3-E is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-F is NEXT / NOT STARTED; T3-G, I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. T3-E notification delivery is best effort: no durable deduplication, automatic retry or recovery after post-commit process failure; delivery may be partial or missing. The owner accepted this for T3-E, without changing J1 reliability requirements. BUG-01, confirmation/cancellation races, provider compensation and B07 automation remain deferred. R-004, R-010 and R-017 retain their gates.
+T3-F limitations include best-effort email delivery without durable deduplication, retry or recovery; unverified deployed application origins and unrestricted production delivery; conditional subpath compatibility risk; and an unverified reminder scheduler. See IMPLEMENTATION_STATE for the evidence and boundaries.
+
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. T3-E notification delivery is best effort: no durable deduplication, automatic retry or recovery after post-commit process failure; delivery may be partial or missing. The owner accepted this for T3-E, without changing J1 reliability requirements. BUG-01, confirmation/cancellation races, provider compensation and B07 automation remain deferred. R-004, R-010 and R-017 retain their gates.
 
 
 ## T3-B migration 009 checkpoint (2026-11-24)
@@ -41,7 +43,7 @@ Severity and likelihood are qualitative. `Open baseline` means verified before a
 
 ## Immediate gates
 
-- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE, T3-C core is technically verified, and T3-C.4 is accepted with known limitations and T3-D and T3-E are Founder accepted; T3-F is next. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
+- D0a through D0e, G3, H1, and H2 historical checkpoints are complete. I1 is implemented; migration 008 passed disposable TEST and was applied to STAGING on 2026-10-21, with production still unmigrated. T3-B is COMPLETE, T3-C core is technically verified, and T3-C.4 is accepted with known limitations and T3-D, T3-E and T3-F are Founder accepted; T3-G is next. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; I2, I3 and J1 remain unstarted and no subsequent implementation starts automatically. Any production migration still follows the general procedure; after versioned fulfillment writes, preserve history and prefer roll-forward.
 
 - R-001 through R-003 are closed. LearningSpace realtime is private and authorized through B2 active-membership lookup.
 - B1 supplied executable evidence for R-008, R-009, R-014, and the migration portion of R-016. Shared deployment still follows the rollback note and never uses `db push`.
