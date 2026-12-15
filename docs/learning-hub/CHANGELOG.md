@@ -1,8 +1,12 @@
 # Learning Hub Changelog
 
+## Task 3 final handoff and closure
+
+T3-G.3 consolidated downstream and J1 handoffs; G-F06 closed and AC-20 passed. Task 3 is COMPLETE — ACCEPTED WITH KNOWN LIMITATIONS; final checkpoint commit pending. I2 is next, not started and requires separate owner authorization. See IMPLEMENTATION_STATE and TEST_MATRIX.
+
 ## T3-G.2 evidence reconciliation
 
-T3-G.1 passed with known limitations; Founder canonical suites passed 221/221 unit and 75/75 integration plus smoke, and all five legacy scripts passed after the G-F03 harness repair, committed at b3f1061. Recovered A13 audit evidence closes G-F04; A13 remains audit-only. T3-G.3 and AC-20 final handoff remain pending. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-G.1 passed with known limitations; Founder canonical suites passed 221/221 unit and 75/75 integration plus smoke, and all five legacy scripts passed after the G-F03 harness repair, committed at b3f1061. Recovered A13 audit evidence closes G-F04; A13 remains audit-only. At that historical checkpoint T3-G.3 and AC-20 final handoff remained pending; they have since been completed. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 ## T3-F Founder acceptance and closure
 

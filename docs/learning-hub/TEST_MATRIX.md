@@ -25,7 +25,7 @@ Founder canonical PowerShell runs: unit 221/221 PASS and integration 75/75 PASS,
 | AC-17 | Existing Booking and Space compatibility | Historical evidence; Founder 221/221 unit, 75/75 integration and smoke; 5/5 legacy scripts | No full live regression or production build | PASS WITH KNOWN LIMITATION |
 | AC-18 | GP, settlement and Calendar/Meet unchanged within scope | Historical verification and approved scope | No new live financial/provider verification; release gates remain | PASS WITH KNOWN LIMITATION |
 | AC-19 | A11 not automatically implemented | Scope evidence | No exhaustive independent source re-audit | PASS WITH KNOWN LIMITATION |
-| AC-20 | Evidence and documentation before Playbook | T3-G.2 reconciliation | T3-G.3 final handoff pending | PENDING FINAL HANDOFF |
+| AC-20 | Evidence and documentation before Playbook | T3-G.2 reconciliation and T3-G.3 consolidated handoff | Deployment prerequisites and known limitations remain | PASS |
 
 | ID | Audit-only requirement | Evidence | Limitation | Verdict |
 | --- | --- | --- | --- | --- |
