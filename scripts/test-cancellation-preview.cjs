@@ -30,6 +30,11 @@ async function main() {
   let actionNow = Date.now()
   let advanceClockDuringTransaction = false
   const realtimeEvents = []
+  const unexpectedConfirmationCalls = []
+  const rejectConfirmationCall = name => () => {
+    unexpectedConfirmationCalls.push(name)
+    throw new Error(`Unexpected confirmation-only call: ${name}`)
+  }
   class ActionDate extends Date {
     static now() { return actionNow }
   }
@@ -83,6 +88,12 @@ async function main() {
       LearningBookingAuthorizationError: class LearningBookingAuthorizationError extends Error {},
       LearningBookingValidationError: class LearningBookingValidationError extends Error {},
       prepareLearningBookingSnapshot: async () => ({}),
+    },
+    '@/lib/learning-booking-confirmation': {
+      commitBookingConfirmation: rejectConfirmationCall('commitBookingConfirmation'),
+    },
+    '@/lib/booking-space-introduction': {
+      notifyBookingSpaceIntroduction: rejectConfirmationCall('notifyBookingSpaceIntroduction'),
     },
     '@/lib/learning-fulfillment-service': { mirrorTerminalFulfillment: async () => {} },
     '@/lib/trust-algorithm': { calculateAndUpdateTrustScore: async () => {} },
@@ -248,6 +259,7 @@ async function main() {
   assert.match(postCommitSource, /buildCommittedCancellationImpact/)
   assert.doesNotMatch(postCommitSource, /buildCancellationImpact\(/)
 
+  assert.deepEqual(unexpectedConfirmationCalls, [], 'cancellation must not invoke confirmation-only operations')
   console.log('PASS: cancellation policy, private notification realtime, atomic 12-hour boundary receipt, actor-safe stored receipts, and authorization.')
 }
 
