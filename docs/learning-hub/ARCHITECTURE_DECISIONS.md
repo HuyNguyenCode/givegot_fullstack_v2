@@ -2,7 +2,7 @@
 
 ## Task 3 implementation checkpoint
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE, Founder accepted and committed at dee726f. T3-G.1 is COMPLETE — PASS WITH KNOWN LIMITATIONS; T3-G.2 is COMPLETE; T3-G.3 is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 
 Current Task 3 v1.1 amendments are recorded in ADR 002 and IMPLEMENTATION_STATE. For ordinary Booking confirmation, the T3-C contract creates a new Space; it does not suggest reuse. This narrowly supersedes ADR 004's general reuse suggestion for that journey. ADR 008's historical conditional-backfill allowance does not authorize Task 3 historical Booking or origin backfill. At the T3-B checkpoint T3-C remained NOT STARTED.

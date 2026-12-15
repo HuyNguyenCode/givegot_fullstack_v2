@@ -1,6 +1,6 @@
 # Learning Hub Context Packet
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE, Founder accepted and committed at dee726f. T3-G.1 is COMPLETE — PASS WITH KNOWN LIMITATIONS; T3-G.2 is COMPLETE; T3-G.3 is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX.
 
 ## Current Task 3 checkpoint
 
@@ -194,7 +194,7 @@ Earlier B2/C1/D1/E1/F1/F2/G1/G2 and D0 checkpoints remain documented in IMPLEMEN
 
 ## Next task
 
-T3-G is the next implementation phase after the T3-F checkpoint; no work starts automatically. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The current Task 3 checkpoint above controls; dated evidence remains in its owning historical checkpoint.
+T3-G.3 final handoff is next after T3-G.2; no work starts automatically. Complete the approved Task 3 sequence through T3-G before resuming the separate I2–L1 playbook; no subsequent implementation starts automatically. I2 and I3 remain NOT STARTED and J1 remains pending. I2 must independently prove atomic, idempotent GP/TransactionLog release and reconciliation without changing legacy Booking semantics or assuming I1's controlled fulfillment races prove settlement. Task COMPLETED/private feedback is not Booking delivery, acceptance, or GP settlement. The current Task 3 checkpoint above controls; dated evidence remains in its owning historical checkpoint.
 
 ## Completion contract
 

@@ -1,8 +1,12 @@
 # Learning Hub Changelog
 
+## T3-G.2 evidence reconciliation
+
+T3-G.1 passed with known limitations; Founder canonical suites passed 221/221 unit and 75/75 integration plus smoke, and all five legacy scripts passed after the G-F03 harness repair, committed at b3f1061. Recovered A13 audit evidence closes G-F04; A13 remains audit-only. T3-G.3 and AC-20 final handoff remain pending. See IMPLEMENTATION_STATE and TEST_MATRIX.
+
 ## T3-F Founder acceptance and closure
 
-T3-F is COMPLETE and Founder accepted: 14/14 focused tests and 10/10 Founder-reported LOCAL real-email/browser UAT passed; AC-15 is PASS in LOCAL. T3-G is next / not started and the T3-F checkpoint commit is pending. See IMPLEMENTATION_STATE for the T3-F/J1 handoff and TEST_MATRIX for evidence and limits.
+T3-F is COMPLETE and Founder accepted: 14/14 focused tests and 10/10 Founder-reported LOCAL real-email/browser UAT passed; AC-15 is PASS in LOCAL. At that checkpoint T3-G was next and the T3-F commit was pending; T3-F was subsequently committed at dee726f. See IMPLEMENTATION_STATE for the T3-F/J1 handoff and TEST_MATRIX for evidence and limits.
 
 ## T3-E Founder acceptance and documentation closure
 

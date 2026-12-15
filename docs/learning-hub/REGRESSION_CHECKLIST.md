@@ -2,7 +2,7 @@
 
 ## Current Task 3 verification
 
-T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE and Founder accepted; its checkpoint commit is PENDING. T3-G is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. Preserve the T3-E introduction, Dashboard entry and ordinary notification behavior; TS07 evidence and limits are recorded in TEST_MATRIX. J1 must not downgrade its existing reliability requirements.
+T3-A, T3-B and T3-C are COMPLETE. T3-D and T3-E are COMPLETE and Founder accepted; T3-E is committed at 6a810f3. T3-F is COMPLETE, Founder accepted and committed at dee726f. T3-G.1 is COMPLETE — PASS WITH KNOWN LIMITATIONS; T3-G.2 is COMPLETE; T3-G.3 is NEXT / NOT STARTED; I2, I3 and J1 remain NOT STARTED. TS07 is accepted with known verification limitations. See IMPLEMENTATION_STATE and TEST_MATRIX. Preserve the T3-E introduction, Dashboard entry and ordinary notification behavior; TS07 evidence and limits are recorded in TEST_MATRIX. J1 must not downgrade its existing reliability requirements.
 
 
 T3-F regression boundary: preserve the winner-only new-Space introduction in the existing single Learner email, conditional spaceUrl and correct destination, subject, Dashboard CTA and Meet guidance. Existing-Space confirmations retain their existing email behavior. Preserve authorized authenticated and logged-out entry, denial of unauthorized access, null-skill accessibility, email failure isolation and T3-E notification behavior. See TEST_MATRIX for 14/14 focused tests, 10/10 Founder LOCAL UAT and their verification limitations.

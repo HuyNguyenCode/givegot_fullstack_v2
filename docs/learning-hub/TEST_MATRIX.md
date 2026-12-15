@@ -1,5 +1,44 @@
 # Learning Hub Test Matrix
 
+## T3-G.1 final acceptance evidence
+
+Founder canonical PowerShell runs: unit 221/221 PASS and integration 75/75 PASS, zero failed/skipped/cancelled, with route import smoke PASS including conversations, messages, Pusher auth, LearningInvite and cron routes. These owner-reported logs supersede incomplete Codex regression outcomes, not the Codex host limitation. Original Codex canonical unit runner failed before discovery with uv_os_get_passwd ENOMEM; in-process tsx/cjs yielded unit 220 PASS / 1 dynamic LearningTaskCreate import failure and integration 74 PASS / 1 conversations route import failure; smoke was blocked by the same resolver. These are execution/import failures, not confirmed product defects. Typecheck and targeted selected T3-C/E/F ESLint passed; diff check passed. Production build NOT RUN; no new real PostgreSQL, migration, live provider or automated browser verification. After separate G-F03 harness repair, cancellation preview and all five canonical legacy scripts passed: cancellation preview, PA-02 deadlines, quiz publication, skill approval and withdrawal rejection. Runs are separate, not combined test counts; not all checks were rerun after repair.
+
+| ID | Requirement | Supporting evidence | Remaining limitation | Verdict |
+| --- | --- | --- | --- | --- |
+| AC-01 | PENDING creates no Space | T3-C.1 focused tests | No new real DB | PASS WITH KNOWN LIMITATION |
+| AC-02 | Eligible confirmation creates one fresh Space | T3-C.2 PostgreSQL | Broader races deferred | PASS WITH KNOWN LIMITATION |
+| AC-03 | Exact participant pair | T3-C.2 PostgreSQL | No new real DB | PASS |
+| AC-04 | Correct Booking linkage | T3-C.2 PostgreSQL | No new real DB | PASS |
+| AC-05 | Repeat creates no duplicate | T3-C.2 sequential and competing claims | Broader lifecycle races deferred | PASS WITH KNOWN LIMITATION |
+| AC-06 | Existing Space retained | T3-C.2 | No new real DB | PASS |
+| AC-07 | Decline/cancel before confirmation creates no Space | T3-C focused and cancellation regression | Not exhaustive live/concurrent evidence | PASS WITH KNOWN LIMITATION |
+| AC-08 | Later cancellation preserves Space | Founder TS06 and legacy regression | Not exhaustive live/concurrent evidence | PASS WITH KNOWN LIMITATION |
+| AC-09 | Null Primary Skill allowed | T3-B rehearsal and T3-D UAT | Deployment prerequisites remain | PASS |
+| AC-10 | Both eligible members update Space | Founder T3-D UAT 17/17 | Catalog-query and fallback-label findings | PASS WITH KNOWN LIMITATION |
+| AC-11 | Confirmation notification links correct Space | Founder T3-E UAT | Best-effort delivery limits | PASS WITH KNOWN LIMITATION |
+| AC-12 | Notification opens introduction | Founder T3-E UAT | No new browser run | PASS |
+| AC-13 | Popup CTA opens Space | Founder T3-E UAT | No new browser run | PASS |
+| AC-14 | Dashboard authorized linked-Space entry | Founder T3-E UAT and mocked authorization | No new live authenticated DB test | PASS WITH KNOWN LIMITATION |
+| AC-15 | Confirmation email integrated | Founder LOCAL 10/10; AC-15 PASS LOCAL | Deployed origin and unrestricted delivery unverified | PASS WITH KNOWN LIMITATION |
+| AC-16 | Nonmember access denied | Founder T3-E/F UAT | No new live test | PASS |
+| AC-17 | Existing Booking and Space compatibility | Historical evidence; Founder 221/221 unit, 75/75 integration and smoke; 5/5 legacy scripts | No full live regression or production build | PASS WITH KNOWN LIMITATION |
+| AC-18 | GP, settlement and Calendar/Meet unchanged within scope | Historical verification and approved scope | No new live financial/provider verification; release gates remain | PASS WITH KNOWN LIMITATION |
+| AC-19 | A11 not automatically implemented | Scope evidence | No exhaustive independent source re-audit | PASS WITH KNOWN LIMITATION |
+| AC-20 | Evidence and documentation before Playbook | T3-G.2 reconciliation | T3-G.3 final handoff pending | PENDING FINAL HANDOFF |
+
+| ID | Audit-only requirement | Evidence | Limitation | Verdict |
+| --- | --- | --- | --- | --- |
+| AC-A13-01 | Cancellation popup feasibility | Recovered original T3-A audit | Feasibility only | PASS |
+| AC-A13-02 | Origin and unused-Space feasibility | Recovered original T3-A audit | No eligibility implementation | PASS |
+| AC-A13-03 | Per-user decision persistence options | Recovered original T3-A audit | No preference model implemented | PASS |
+| AC-A13-04 | Cancellation/refund/My Spaces impact | Recovered original T3-A audit | Future changes require approval | PASS |
+| AC-A13-05 | Effort, blast radius, schema/API and recommendation | Recovered original audit: CONDITIONAL GO, HIGH | Not implementation approval | PASS |
+| AC-A13-06 | Cancellation does not automatically hide | Current scope review and existing cancellation/regression evidence | Not new live or exhaustive independent verification | PASS within verified scope |
+| AC-A13-07 | No unapproved popup or hiding | Current scope review and existing regression evidence | Not new live or exhaustive independent verification | PASS within verified scope |
+
+A13: 7/7 accepted within audit-only scope and these evidence limitations; not implemented or production-ready.
+
 ## T3-F verification and Founder LOCAL acceptance
 
 AC-15: PASS — implemented and Founder accepted in LOCAL; deployed-origin configuration and unrestricted production-recipient delivery remain unverified. T3-F.2 reported 14/14 focused automated tests across three files: one new template-rendering test plus existing confirmation and T3-E tests. npm run typecheck, targeted ESLint and git diff --check passed. Windows startup hit uv_os_get_passwd ENOMEM before discovery; the existing in-process tsx/cjs workaround passed, with no permanent host fix claimed. The first new rendering test failed with synchronous rendering of a suspending component; the existing asynchronous React Email renderer passed. Template rendering with/without the link was automated; action URL construction and failure boundary were supported by source inspection, not a new end-to-end action test. Existing winner-only evidence was reused. Codex did not access a database or send email during implementation.
